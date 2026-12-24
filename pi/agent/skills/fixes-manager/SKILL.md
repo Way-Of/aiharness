@@ -1,6 +1,6 @@
 ---
 name: fixes-manager
-description: "Cross-project fix/release notes manager. Creates, updates, diffs, and migrates fix notes for any Way-Of project. Per-project assets define each project's fix note location, template, and format rules."
+description: "Cross-project fix/release notes manager. Creates, updates, diffs, and migrates fix notes for any project. Per-project assets define each project's fix note location, template, and format rules."
 version: "1.0"
 tools: [read, write, edit, bash, grep, glob, websearch]
 platforms: [opencode, claude, pi, wocode, antigravity, codex]
@@ -16,7 +16,7 @@ allowed-tools:
 
 # fixes-manager — Cross-Project Fix Notes
 
-Creates, updates, diffs, and migrates fix/release notes across all Way-Of projects. Each project has its own assets defining fix note location, template, and format rules.
+Creates, updates, diffs, and migrates fix/release notes across all projects. Each project has its own assets defining fix note location, template, and format rules.
 
 Fix notes live in `thoughts/<project>/docs/fixes/`. The skill writes to the correct location based on the selected project.
 

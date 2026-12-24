@@ -1,7 +1,7 @@
 ---
 name: git_commit_helper
 description: Creates well-structured git commits by analyzing changes, drafting messages, and executing commits using CLI `run_shell_command` for git operations.
-allowed-tools: Read, Bash, Grep, Glob
+allowed-tools: Read Bash Grep Glob
 ---
 
 # Git Commit Helper
@@ -217,3 +217,9 @@ Follow the branch naming convention from the repo. If the repo uses ticket-based
 - The skill focuses on creating clean, atomic commits with meaningful messages
 - The user maintains full control and must approve before commits are created
 - All git operations are transparent and shown to the user
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

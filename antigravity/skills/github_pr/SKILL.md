@@ -1,10 +1,10 @@
 ---
 name: github_pr
 description: "Create, manage, and review GitHub Pull Requests with ticket linking, template support, and review workflow integration."
-allowed-tools: read, write, edit, bash, git, gh
+allowed-tools: read,write,edit,bash,git,gh
 ---
 
-# GitHub PR skill
+# GitHub PR Skill
 
 Manages GitHub Pull Requests with full ticket integration, templates, and review workflow.
 
@@ -15,7 +15,7 @@ Manages GitHub Pull Requests with full ticket integration, templates, and review
 Brief description of changes
 
 ## Ticket
-Closes: WOMONO-084
+Closes: PROJ-084
 
 ## Changes
 - [ ] Change 1
@@ -39,10 +39,10 @@ Closes: WOMONO-084
 
 ```bash
 # Create PR with template, auto-link to ticket
-gh pr create --title "WOMONO-084: Add GitHub skills" \
+gh pr create --title "PROJ-084: Add GitHub skills" \
   --body "$(cat .github/PR_TEMPLATE.md)" \
   --base main \
-  --head womono/WOMONO-084-github-skills
+  --head project/PROJ-084-feature-name
 ```
 
 ### 2. Request Review
@@ -74,7 +74,7 @@ gh pr merge --squash --delete-branch
 ### `create_pr`
 Create PR with template and ticket linking.
 Parameters:
-- `ticket_id` (required): Ticket ID (e.g., "WOMONO-084")
+- `ticket_id` (required): Ticket ID (e.g., "PROJ-084")
 - `branch_name` (required): Source branch name
 - `base_branch` (optional): Target branch (default: "main")
 - `title` (optional): PR title (auto-generated from ticket)
@@ -120,5 +120,34 @@ Parameters:
 
 - Auto-links PR to ticket via `ticket-manager` `link_pr_to_ticket`
 - Updates ticket status to "Submitted for Review" on PR creation
-- CTO Dashboard Review Queue watches for "needs-review" label
+- WayOfTeams Review Queue watches for "needs-review" label
 - On merge, updates ticket to "Done" and deletes branch
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

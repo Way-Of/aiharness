@@ -1,5 +1,6 @@
 ---
 name: build-tool-skill
+description: Build skills for all 7 AI coding tools — knows SKILL.md format, frontmatter, naming conventions, allowed-tools, directory rules.
 version: "2.0"
 tools: [read, write, edit, bash, grep, glob, websearch]
 platforms: [opencode, claude, pi, wocode, antigravity, codex]
@@ -176,3 +177,9 @@ The `config-manifest/` directory at `packages/@aiengineeringharness/config-manif
 | `assets/config-manifest-example.yaml` | Example per-tool YAML entry |
 | `assets/compliance-check.py` | Simplified compliance check script |
 | `scripts/` | Test suite and update scripts (see config-manifest/) |
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

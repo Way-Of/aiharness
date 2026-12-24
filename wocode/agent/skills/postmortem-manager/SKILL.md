@@ -4,7 +4,7 @@ description: "Generate, update, and maintain incident postmortems per project in
 version: "1.0"
 tools: [read, write, grep, glob, bash]
 platforms: [opencode, claude, pi, wocode, antigravity, codex]
-allowed-tools: read, write, grep, glob, bash
+allowed-tools: read,write,grep,glob,bash
 ---
 
 # Postmortem Manager Skill
@@ -90,7 +90,7 @@ deprecated: false
 
 ## Action Items → Tickets
 
-Pass `--create-tickets` to auto-create WOMONO/WOW/OPT tickets from action items.
+Pass `--create-tickets` to auto-create tickets from action items.
 
 ## Postmortem → Knowledge Flow
 
@@ -105,3 +105,9 @@ Incident occurs
   → Create action item tickets
   → Next incident: search knowledge base for similar patterns
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

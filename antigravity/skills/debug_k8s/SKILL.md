@@ -1,7 +1,6 @@
 ---
 name: debug_k8s
 description: Debug Kubernetes issues by examining pods, logs, events, and cluster state using `kubectl` commands via CLI `run_shell_command`.
-disable-model-invocation: true
 allowed-tools: read, bash, grep, glob
 ---
 
@@ -167,3 +166,9 @@ kubectl exec -it <pod> -n <ns> -- sh
 - **No destructive actions** - Investigation only (no delete, scale, restart)
 - **Guide user** for actions requiring cluster changes
 - **Check multiple sources** - Status, logs, and events together tell the full story
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

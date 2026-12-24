@@ -2,7 +2,7 @@
 name: otel_ottl
 description: OTTL (OpenTelemetry Transformation Language) reference — syntax, contexts, common patterns (redaction, normalization, enrichment, filtering), error handling, and complete function reference for Collector processors.
 
-allowed-tools: read, bash, grep, glob, replace, write
+allowed-tools: read,bash,grep,glob,replace,write
 disable-model-invocation: true
 ---
 
@@ -245,3 +245,9 @@ Always use `where` guards to prevent nil access:
 - SDK-side sensitive data prevention → `otel_instrumentation`
 - Collector pipelines → `otel_collector`
 - Attribute naming → `otel_semantic_conventions`
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

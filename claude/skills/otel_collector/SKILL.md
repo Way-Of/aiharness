@@ -6,7 +6,7 @@ description: >
   hostmetrics; processor ordering; pipeline design; head/tail sampling;
   and RED metric derivation via signaltometrics.
 disable-model-invocation: true
-allowed-tools: Read, Bash, Grep, Glob, Replace, Write
+allowed-tools: Read Bash Grep Glob Replace Write
 ---
 
 # OpenTelemetry Collector Configuration
@@ -397,3 +397,9 @@ spec:
 - SDK setup → `otel_instrumentation`
 - OTTL expressions → `otel_ottl`
 - Attribute naming → `otel_semantic_conventions`
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

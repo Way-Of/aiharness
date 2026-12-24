@@ -25,7 +25,7 @@ categorized, up-to-date documentation for both AI agents and human developers.
 | `/help onboarding` | New developer quickstart |
 | `/help ticket` | Ticket workflow, naming conventions, namespaces |
 | `/help team` | Team setup |
-| `/help dashboard` | CTO Dashboard features |
+| `/help dashboard` | WayOfTeams features |
 | `/help --json <topic>` | Machine-readable JSON output |
 | `/help --markdown <topic>` | Markdown output (agent-friendly) |
 
@@ -90,3 +90,9 @@ deno run -A packages/@aiengineeringharness/codex/skills/help_command/help.ts --j
 - The `help.ts` companion script is NOT installed by ai-harness — run from the repo
 - All data is loaded dynamically at runtime — no hardcoded skill lists
 - Use `--markdown` flag when output is for AI agent consumption
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

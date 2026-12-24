@@ -1,10 +1,10 @@
 ---
 name: github-branch
 description: "Create and manage GitHub feature branches from tickets. Ensures proper branch naming, ticket linking, and base branch selection."
-allowed-tools: read, write, edit, bash, git
+allowed-tools: read,write,edit,bash,git
 ---
 
-# GitHub Branch skill
+# GitHub Branch Skill
 
 Creates and manages feature branches for tickets with proper naming conventions and GitHub integration.
 
@@ -15,9 +15,9 @@ Creates and manages feature branches for tickets with proper naming conventions 
 ```
 
 Examples:
-- `womono/WOMONO-084-github-skills`
-- `wow/WOW-001-user-auth`
-- `opticat/OPT-003-simulator-fix`
+- `project/PROJ-084-feature-name`
+- `service/SVC-001-user-auth`
+- `infra/INF-003-pipeline-fix`
 
 ## Workflow
 
@@ -27,13 +27,13 @@ Examples:
 # From ticket ID, auto-detect namespace and create branch
 git checkout main
 git pull origin main
-git checkout -b womono/WOMONO-084-github-skills
+git checkout -b project/PROJ-084-feature-name
 ```
 
 ### 2. Push Branch to Origin
 
 ```bash
-git push -u origin womono/WOMONO-084-github-skills
+git push -u origin project/PROJ-084-feature-name
 ```
 
 ### 3. Create PR (handled by github_pr skill)
@@ -45,7 +45,7 @@ Branch is now ready for PR creation.
 ### `create_branch_from_ticket`
 Create feature branch from ticket ID.
 Parameters:
-- `ticket_id` (required): Ticket ID (e.g., "WOMONO-084")
+- `ticket_id` (required): Ticket ID (e.g., "PROJ-084")
 - `description` (optional): Short description for branch name
 - `base_branch` (optional): Base branch (default: "main")
 
@@ -67,18 +67,38 @@ Parameters:
 - `branch_name` (required): Branch name
 - `remote` (optional): Also delete remote (default: true)
 
-## Multi-Machine Awareness
-
-- **Never push directly to main**: Always create a new feature branch for every change — pushing directly to main is forbidden
-- **Pull before creating**: `git pull origin main` before branching to ensure you branch from the latest
-- **Push upstream**: Always push with `-u` so other machines can see and check out the branch
-- **Fetch before switch**: If branch was created on another machine, `git fetch origin && git checkout <branch>` to pull it locally
-- **Never force-push shared branches**: If a branch is used by multiple machines, use merge instead of rebase + force-push
-
 ## Integration
 
 - Uses `ticket-manager` to get ticket details
 - Branch name includes ticket ID for traceability
 - Auto-sets upstream tracking on push
 - Respects branch protection rules
+## Context Reference
 
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

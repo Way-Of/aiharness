@@ -1,7 +1,7 @@
 ---
 name: pr_description_generator
 description: Generates comprehensive pull request descriptions following repository templates. Utilizes CLI tools including `run_shell_command` for `git` and `gh` commands.
-allowed-tools: Read, Bash, Grep, Glob, Replace, Write
+allowed-tools: Read Bash Grep Glob Replace Write
 ---
 
 # PR Description Generator
@@ -212,3 +212,9 @@ Added distributed lock using Redis to ensure only one worker processes each even
 - It preserves the thoughts/ directory pattern for saved descriptions
 - Automated verification helps catch issues before review
 - All PR operations use the GitHub CLI (`gh`) for consistency
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

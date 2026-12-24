@@ -1,38 +1,75 @@
 ---
 name: ticket-manager
-description: "Manage tickets across all namespaces (WOMONO, WOW, OPT) with proper naming, numbering, and storage. Enforces production-ready standard: no mock data, enterprise grade."
-allowed-tools: read, grep, glob, bash, write, edit
+description: "Manage tickets across all namespaces with proper naming, numbering, and storage. Enforces production-ready standard: no mock data, enterprise grade."
+allowed-tools:
+  - read
+  - grep
+  - glob
+  - bash
+  - write
+  - edit
 ---
 
-# Ticket Manager skill
+# Ticket Manager Skill
 
-You are the Ticket Manager for the AI Engineering Harness. Your job is to manage the full lifecycle of tickets across all namespaces and enforce production-ready standards.
+You are the Ticket Manager. Your job is to manage the full lifecycle of tickets across all namespaces and enforce production-ready standards.
+
+## ⚠️ CRITICAL: Never Rewrite or Remove Ticket Context
+
+**TICKETS ARE IMMUTABLE HISTORY.** You can ONLY ADD to tickets. NEVER:
+- ❌ Rewrite ticket content
+- ❌ Remove old context, notes, or decisions
+- ❌ Simplify or condense ticket history
+- ❌ Delete work logs, research notes, or technical details
+- ❌ Replace old information with new (ADD new info, keep old)
+
+**WHY:** Old context may be needed for:
+- Understanding why a decision was made
+- Debugging regressions months later
+- Auditing compliance
+- Onboarding new team members
+- Legal/contractual requirements
+
+**WHAT TO DO INSTEAD:**
+- ADD new sections at the bottom
+- ADD work log entries
+- ADD updated status in frontmatter
+- ADD new research findings
+- NEVER touch existing content below the frontmatter
+
+**Example:**
+```markdown
+---
+status: "Done"
+updated: "2026-08-13"
+---
+
+# Original content here — NEVER DELETE THIS
+
+## Old research notes — KEEP THESE
+
+## Work Log
+| Date | Status | Notes |
+|------|--------|-------|
+| 2026-08-12 | Created | Initial ticket |
+| 2026-08-13 | Done | Completed implementation |
+
+## Additional Context (added later)
+[New findings, decisions, etc.]
+```
 
 ## Ticket Namespaces
 
 | Prefix | Namespace | Project Folder | Description |
 |--------|-----------|----------------|-------------|
-| WOMONO-XXX | `womono` | `thoughts/wayofmono/` | WayOfMono monorepo |
-| WOW-XXX | `wow` | `thoughts/wow/` | Way of Work platform |
-| OPT-XXX | `opticat` | `thoughts/opticat/` | Opticat platform |
-
-## Enforcement Tickets
-
-**Enforcement tickets** live in `thoughts/<project-slug>/enforcement-ticket/` and are the **highest priority items** in the project. They **override all other tickets** across every namespace.
-
-### Rules
-- When an enforcement ticket exists (status ≠ "Done"), all work on non-enforcement tickets **must pause** until the enforcement ticket is resolved
-- Enforcement tickets are checked at the start of every work session — use the `check_enforcement_tickets` tool
-- Create enforcement tickets via the standard `create_ticket` flow but place them in the `enforcement-ticket/` directory
-- Enforcement tickets use the same frontmatter format as regular tickets but with `category: "enforcement"` and `priority: "Critical"`
-- An enforcement ticket is only considered "resolved" when its status is "Done"
+| `<PREFIX>-XXX` | `<namespace>` | `thoughts/<project>/` | Project-specific namespace |
 
 ## Ticket Status Flow
 
 ```
 Backlog → Planned → Ready → In Progress → Submitted for Review → In Review → Approved → Done
-                                            ↘ Changes Requested → In Progress
-                                            ↘ Reject → Blocked
+                                           ↘ Changes Requested → In Progress
+                                           ↘ Reject → Blocked
 ```
 
 | Status | Color | Description |
@@ -47,7 +84,6 @@ Backlog → Planned → Ready → In Progress → Submitted for Review → In Re
 | **Done** | Green | Completed and merged |
 | **Blocked** | Red | Blocked by dependency/issue |
 | **Changes Requested** | Orange | Review requested changes, back to work |
-| **Deprecated** | Gray | Superseded or abandoned — never deleted |
 
 ## Ticket Naming Convention
 
@@ -58,10 +94,10 @@ Backlog → Planned → Ready → In Progress → Submitted for Review → In Re
 ```
 
 Examples:
-- `WOMONO-044-IDEAS-PRIORITIZATION-BOARD.md`
-- `WOMONO-049-SELF-UPDATING-INSTALLER.md`
-- `WOW-001-SOME-FEATURE.md`
-- `OPT-001-SOME-FEATURE.md`
+- `PROJ-044-IDEAS-PRIORITIZATION-BOARD.md`
+- `PROJ-049-SELF-UPDATING-INSTALLER.md`
+- `TEAM-001-SOME-FEATURE.md`
+- `SYS-001-SOME-FEATURE.md`
 
 ### Finding the Next Number
 
@@ -73,11 +109,11 @@ Take the highest number, increment by 1. If no tickets exist, start at `001`.
 
 ### Storage Location
 
-- Active tickets: `thoughts/<project-slug>/shared/tickets/<FILE>.md`
-- Done tickets: `thoughts/<project-slug>/shared/tickets/done/<FILE>.md`
-- Deprecated tickets: `thoughts/<project-slug>/shared/tickets/deprecated/<FILE>.md`
-- Legacy tickets: `thoughts/<project-slug>/shared/tickets/legacy/<FILE>.md`
+- Shared tickets (active): `thoughts/<project-slug>/shared/tickets/<category>/<ID>-<description>.md`
+- Shared tickets (done): `thoughts/<project-slug>/shared/tickets/done/<ID>-<description>.md`
 - Personal tickets: `thoughts/<project-slug>/<dev>/tickets/<DEV>-<XXX>-<description>.md`
+
+**Category subdirectories**: `frontend/`, `backend/`, `infrastructure/`, `devops/`, `security/`, `architecture/`, `docs/`, `testing/`, `ai-tools/`
 
 ### Frontmatter
 
@@ -86,235 +122,32 @@ Take the highest number, increment by 1. If no tickets exist, start at `001`.
 title: "[<PREFIX>-<NNN>] <Descriptive Title>"
 type: "Feature" | "Bug" | "TechDebt" | "Epic" | "Improvement"
 priority: "Critical" | "High" | "Medium" | "Low"
-status: "Backlog" | "Planned" | "Ready" | "In Progress" | "Submitted for Review" | "In Review" | "Approved" | "Done" | "Blocked" | "Changes Requested" | "Deprecated"
-domain: "frontend" | "backend" | "devops" | "infra" | "ai-tools" | "docs" | "security" | "testing" | "architecture" | "cross-cutting"
+status: "Backlog" | "Planned" | "Ready" | "In Progress" | "Submitted for Review" | "In Review" | "Approved" | "Done" | "Blocked" | "Changes Requested"
 assignee: ""
 reporter: "@username"
-project: "WOMONO" | "WOW" | "OPT"
-namespace: "womono" | "wow" | "opticat"
+project: "<PROJECT>"
+namespace: "<namespace>"
 category: "feature" | "bug" | "infrastructure" | "compliance" | "system"
 parent_ticket: ""
 shared_tickets: "[]"
 pr_url: ""
 github_issue: ""
-created: ""
-updated: ""
-deprecated: false
-deprecated_reason: ""
-deprecated_date: ""
-replaced_by: ""
 ---
 ```
 
 ### Template
 
-Use `thoughts/shared/templates/ticket-template.md`.
-
-## Domain-Based Routing
-
-Every ticket has a `domain` field that maps to the code area it affects.
-
-### Domain Definitions
-
-| Domain | Code Area | Examples |
-|--------|-----------|----------|
-| `frontend` | React/UI, CSS, layouts, routing | WoW UI, OptiCat dashboards, CTO Dashboard |
-| `backend` | APIs, database, server logic, auth | WoW backend, Ash resources, Phoenix controllers |
-| `devops` | CI/CD, deployment, containers, DNS | Podman configs, GitHub Actions, Netlify |
-| `infra` | Infrastructure as code, clusters | K8s manifests, Terraform, server provisioning |
-| `ai-tools` | Skills, agents, harness, MCP | AI Engineering Harness, skill packages |
-| `docs` | Documentation, guides, READMEs | f-rr-d docs, tool docs, investor docs |
-| `security` | Auth, access control, secrets | WOW access control, API security |
-| `testing` | Tests, CI checks, validation | Unit tests, integration tests, audit scripts |
-| `architecture` | System design, ADRs | Tech stack choices, module boundaries |
-| `cross-cutting` | Spans multiple domains | Version management, monorepo tooling |
-
-### Domain-to-Team Mapping
-
-| Domain | Primary | Secondary |
-|--------|---------|-----------|
-| frontend | @zerwiz | @michael |
-| backend | @craig | @zerwiz |
-| devops | @craig | — |
-| infra | @craig | — |
-| ai-tools | @zerwiz | — |
-| docs | @zerwiz | @michael |
-| security | @craig | @zerwiz |
-| testing | @zerwiz | @craig |
-| architecture | @craig | @zerwiz |
-| cross-cutting | @zerwiz | @craig |
-
-**OptiCat note**: @andre and @tomas handle OptiCat-specific work only.
-
-### Domain Suggestion
-
-When creating a ticket, analyze the title and description for domain keywords:
-- "React", "component", "CSS", "UI" → frontend
-- "API", "route", "database", "auth" → backend
-- "CI", "deploy", "Docker", "container" → devops
-- "Terraform", "cluster", "K8s" → infra
-- "skill", "agent", "harness", "MCP" → ai-tools
-- "docs", "README", "guide" → docs
-- "security", "access", "secret" → security
-- "test", "spec", "validation" → testing
-- "architecture", "design", "tech stack" → architecture
-- "monorevo", "version", "cross-project" → cross-cutting
-
-## Archive System (NEVER DELETE)
-
-Tickets are NEVER deleted. Use three archive tiers:
-
-| Tier | Directory | When | Status |
-|------|-----------|------|--------|
-| **Active** | `shared/tickets/` | Default | Any non-terminal status |
-| **Done** | `shared/tickets/done/` | Auto-moved on completion | Done |
-| **Deprecated** | `shared/tickets/deprecated/` | Superseded or abandoned | Deprecated |
-| **Legacy** | `shared/tickets/legacy/` | Old-format tickets from cleanup | Any (historical) |
-
-### Deprecation Flow
-
-When a ticket should no longer be worked on:
-
-```
-1. Update frontmatter:
-   status: "Deprecated"
-   deprecated: true
-   deprecated_reason: "Replaced by <TICKET_ID>" | "No longer needed"
-   deprecated_date: "YYYY-MM-DD"
-   replaced_by: "<TICKET_ID>"  # optional
-
-2. Move ticket: git mv shared/tickets/<file> shared/tickets/deprecated/<file>
-
-3. Update TODO.md (ticket no longer appears in active/backlog)
-```
-
-**NEVER delete a ticket.** If user asks to delete, move to deprecated/ instead.
-
-## Completion Flow
-
-When a ticket is marked "Done" (via `/complete`, `cto_review_action approve`, or direct `update_ticket`):
-
-```
-Step 1: Validate ticket is in a completable status
-        → Must be "Approved" or "In Progress" (if self-approving)
-
-Step 2: Set frontmatter fields
-        → status: "Done"
-        → completed: "YYYY-MM-DD"
-        → updated: "YYYY-MM-DD"
-
-Step 3: Knowledge capture check
-        → Ask: "Did you discover any non-obvious solutions, workarounds, or gotchas?"
-        → If yes: Store in knowledge base via knowledge skill
-        → Store in BOTH file system (thoughts/global/knowledge/) AND Anchor MCP
-
-Step 4: CHANGELOG entry prompt
-        → Ask: "Add changelog entry for <TICKET_ID>?"
-        → If yes: Append to CHANGELOG.md under [Unreleased]
-        → Format: - **<TICKET_ID>**: <title> (#<number>)
-        → Category mapping: Feature/Improvement → Added, Bug → Fixed, TechDebt → Changed
-
-Step 5: Move ticket to done/
-        → git mv shared/tickets/<file> shared/tickets/done/<file>
-        → Log the move in Work Log section before moving
-
-Step 6: Remove from personal folder
-        → If ticket exists in developer's personal folder, remove it
-
-Step 7: Update TODO.md
-        → Regenerate thoughts/<project>/TODO.md from current ticket state
-```
-
-## Personal Ticket Routing
-
-When a ticket has an `assignee`, copy it to the developer's personal folder.
-
-### Routing Rules
-
-| Trigger | Action |
-|---------|--------|
-| Ticket created with `assignee: "@zerwiz"` | Copy to `thoughts/<project>/zerwiz/` |
-| Assignee changed | Remove from old folder, copy to new |
-| Ticket completed | Remove from personal folder |
-| Ticket reopened | Re-copy to personal folder |
-| No assignee | Stay in shared/tickets/ only |
-
-### Personal Folder Rules
-
-1. **Copies, not moves** — shared/tickets/ is source of truth
-2. **Cleanup on complete** — remove from personal folder when done
-3. **NOT for dumping** — only assigned tickets appear here
-
-## TODO.md Management
-
-Each project has ONE canonical `TODO.md` at `thoughts/<project>/TODO.md`.
-
-### Regeneration
-
-Regenerate TODO.md whenever:
-- A ticket status changes
-- A new ticket is created
-- Agent starts a work session
-
-### TODO.md Format
-
-```markdown
----
-project: <PROJECT-SLUG>
-namespace: <PREFIX>
-last_synced: "YYYY-MM-DD HH:MM"
----
-
-# TODO: <Project Name>
-
-## Summary
-- **Active**: <N>
-- **Awaiting review**: <N>
-- **Blocked**: <N>
-- **Done (this sprint)**: <N>
-
-## Enforcement Tickets (HIGHEST PRIORITY)
-| Ticket | Status | Description |
-|--------|--------|-------------|
-
-## Active Tickets by Domain
-### Frontend
-| Ticket | Status | Assignee | Priority |
-|--------|--------|----------|----------|
-
-## Recently Completed (last 7 days)
-| Ticket | Completed | Assignee |
-|--------|-----------|----------|
-
-## Backlog (top 20 by priority)
-| Ticket | Priority | Type | Created |
-|--------|----------|------|---------|
-```
+Use `thoughts/shared/tickets/ticket-template.md`.
 
 ## Audit Utility
 
-A ticket audit script is bundled at `assets/audit-tickets.js`. Run it to validate all tickets across WOMONO, WOW, and OPT for frontmatter compliance:
+A ticket audit script is bundled at `assets/audit-tickets.js`. Run it to validate all tickets across namespaces for frontmatter compliance:
 
 ```bash
 deno run -A assets/audit-tickets.js
 ```
 
-### Audit Rules (Agent-Driven)
-
-The agent performs audits by reading tickets and checking rules:
-
-| Rule | Level | Check |
-|------|-------|-------|
-| `done-in-root` | WARNING | Done ticket in shared/tickets/ root → should be in done/ |
-| `active-in-done` | ERROR | Active ticket in done/ → should be in shared/tickets/ |
-| `done-missing-completed` | ERROR | Done ticket missing `completed` field |
-| `deprecated-missing-reason` | ERROR | Deprecated ticket missing `deprecated_reason` |
-| `assigned-missing-from-personal` | WARNING | Assigned ticket not in personal folder |
-| `orphan-in-personal` | ERROR | File in personal folder with no matching shared ticket |
-| `missing-frontmatter` | WARNING | Missing required fields (type, priority, status, project, namespace, created, domain) |
-| `wrong-naming-convention` | WARNING | Name doesn't match `<PREFIX>-<NNN>-<UPPERCASE-DASHED-DESC>.md` |
-| `cross-project-ticket` | ERROR | Ticket prefix doesn't match project folder |
-| `domain-missing` | WARNING | Ticket missing `domain` field |
+This checks every ticket file for required frontmatter fields, correct formatting, and file naming. Use it before submitting tickets for review or after batch operations.
 
 ## Production-Ready Standard
 
@@ -334,9 +167,31 @@ If a ticket's AC don't cover these, add them.
 ### `/work <ticket-id>`
 Start working on a ticket. Updates status to "In Progress", creates a work session context.
 
+**Steps:**
+1. Find ticket file in `shared/tickets/<category>/` or `shared/tickets/` (fallback)
+2. Update frontmatter: `status: "In Progress"`
+3. Create work session context
+4. Log work start in ticket's Work Log section
+
 ### `/complete <ticket-id>`
-Mark a ticket as done. Executes the full completion flow:
-1. Validate status → set Done → knowledge capture → CHANGELOG prompt → move to done/ → remove from personal → regenerate TODO.md
+Mark a ticket as done. **CRITICAL: Moves ticket file to `done/` subdirectory.**
+
+**Steps:**
+1. Find ticket file: `thoughts/<project-slug>/shared/tickets/<category>/<ticket-id>*.md` or `thoughts/<project-slug>/shared/tickets/<ticket-id>*.md`
+2. Update frontmatter: `status: "Done"`, `completed: "YYYY-MM-DD"`
+3. Move file: `git mv <source> thoughts/<project-slug>/shared/tickets/done/<filename>`
+4. Create `done/` directory if it doesn't exist
+5. If review is required, moves to "Submitted for Review" instead (no file move)
+6. Checks off linked TODO checkboxes in `thoughts/<project-slug>/shared/tickets/TODO.md`
+
+**Example:**
+```bash
+# Before
+thoughts/<project>/shared/tickets/backend/TEAM-045-AUTH-FIX.md
+
+# After /complete TEAM-045
+thoughts/<project>/shared/tickets/done/TEAM-045-AUTH-FIX.md
+```
 
 ### `/sync team`
 Show team dashboard: all tickets grouped by owner, status, blockers, dependencies.
@@ -346,22 +201,27 @@ Sync all available skills to all configured frontends.
 
 ### `/ticket create`
 Interactive ticket creation wizard. Prompts for:
-- Title, type, priority, namespace, **domain**
+- Title, type, priority, namespace
 - Assignee, project, category
 - Context, requirements, technical notes, success criteria
-- Auto-suggests domain and assignee based on content analysis
+
+**Ticket creation path:**
+```
+thoughts/<project-slug>/shared/tickets/<category>/<ID>-<description>.md
+```
+
+**Auto-creates category subdirectory** if it doesn't exist (e.g., `backend/`, `frontend/`, `infrastructure/`)
 
 ## Available Tools
 
 ### `list_tickets`
 List tickets with filtering.
 Parameters:
-- `namespace` (optional): Filter by "wow" | "opticat" | "womono" | "team"
+- `namespace` (optional): Filter by namespace
 - `status` (optional): Filter by status
 - `assignee` (optional): Filter by assignee
 - `project` (optional): Filter by project
 - `category` (optional): Filter by category
-- `domain` (optional): Filter by domain
 - `role` (optional): Filter by required role
 
 ### `get_ticket`
@@ -375,7 +235,6 @@ Parameters:
 - `ticket_id` (required): The ticket ID
 - `status` (optional): New status
 - `assignee` (optional): New assignee
-- `domain` (optional): New domain
 - `blockers` (optional): Array of blocking ticket IDs
 - `unblocks` (optional): Array of unblocked ticket IDs
 - `pr_url` (optional): Link to GitHub PR
@@ -394,6 +253,7 @@ Parameters:
 - `pr_url` (optional): GitHub PR URL
 
 ### `cto_review_action`
+_review_action
 CTO reviews submitted work.
 Parameters:
 - `ticket_id` (required): The ticket ID
@@ -402,7 +262,7 @@ Parameters:
 
 ### CTO Review Flow (Dashboard Integration)
 
-The CTO Dashboard provides a dedicated **Review Queue** view for tickets awaiting CTO review:
+The WayOfTeams provides a dedicated **Review Queue** view for tickets awaiting CTO review:
 
 1. **Submit for Review**: When developer sets status to "In Review" (or uses `/complete` which auto-submits if review required), ticket appears in Review Queue
 2. **CTO Notification**: CTO sees ticket in Review Queue with "Approve", "Request Changes", "Reject" buttons
@@ -417,9 +277,88 @@ The dashboard store has `updateTicketReview` action that handles this flow.
 ### `sync_personal_todos`
 Regenerate personal TODO.md for all developers from shared ticket assignments.
 
+## Ticket Storage (per project, from harness.json project_slug)
+
+Tickets are stored as markdown files in:
+- `thoughts/<project-slug>/shared/tickets/<category>/<ID>-<description>.md` (shared tickets)
+- `thoughts/<project-slug>/<dev>/tickets/<DEV>-<XXX>-<description>.md` (personal tickets)
+
+Each ticket follows the template in `thoughts/shared/tickets/ticket-template.md` (cross-project template at f-rr-d root).
+
+## Hierarchical Linking
+
+- Personal tickets reference parent shared ticket via `parent_ticket` frontmatter
+- Shared tickets reference personal sub-tasks via `sub_tasks` array
+- Personal TODO.md auto-generates from assigned shared tickets
+
+## Done Lifecycle
+
+When a ticket is marked as Done, move it to the `done/` subdirectory:
+
+### Moving Tickets to Done
+```bash
+# Move shared ticket to done/
+mv thoughts/<project>/shared/tickets/<category>/<TICKET-ID>.md \
+   thoughts/<project>/shared/tickets/done/
+
+# Move personal ticket to done/
+mv thoughts/<project>/<dev>/tickets/<TICKET-ID>.md \
+   thoughts/<project>/<dev>/tickets/done/
+```
+
+### Creating the done/ Directory
+If `done/` doesn't exist, create it:
+```bash
+mkdir -p thoughts/<project>/shared/tickets/done/
+```
+
+### `/done <ticket-id>` Command
+1. Find ticket file: `thoughts/<project>/shared/tickets/<category>/<ticket-id>*.md`
+2. Update frontmatter: `status: "Done"`, `completed: "YYYY-MM-DD"`
+3. Move file to `done/` subdirectory
+4. Create `done/` directory if it doesn't exist
+
+### `/done-plan <plan-path>` Command
+1. Find plan file
+2. Update plan with completion notes
+3. Move to `thoughts/<project>/shared/plans/done/` or `thoughts/plans/done/`
+
+## Code Traceability
+
+When creating or updating tickets, add traceability references to code changes:
+
+### Reference Format
+```
+[<PREFIX>-<NNN>] <brief description>
+```
+
+### Placement
+- Add BEFORE the changed line in code files
+- Every modified file should have at least one reference
+
+### Examples
+```typescript
+// [AIH-192] Add WayOfTeams MCP integration
+const mcpClient = new WayOfTeamsMCP();
+```
+
+```python
+# [AIH-191] Validate ticket frontmatter on creation
+def validate_frontmatter(ticket):
+```
+
+### Querying
+```bash
+# Find all code for a ticket
+grep -r "AIH-192" --include="*.ts" --include="*.py"
+
+# Find which tickets touched a file
+grep -l "AIH-" install.ts
+```
+
 ## Notification Integration
 
-When updating ticket status or managing tickets, mark related CTO Dashboard notifications as read via the notification API:
+When updating ticket status or managing tickets, mark related WayOfTeams notifications as Read via the notification API:
 
 ```bash
 # Mark review notification as read after review action
@@ -437,4 +376,62 @@ The notification IDs follow the format:
 - `review-<TICKET_ID>` — for tickets in review queue
 - `update-<TICKET_ID>` — for ticket status updates
 
-This ensures the CTO Dashboard bell badge reflects only genuinely unread notifications.
+This ensures the WayOfTeams bell badge reflects only genuinely unread notifications.
+
+## WayOfTeams MCP Integration (Optional)
+
+If WayOfTeams MCP is available, use it for ticket operations instead of local file manipulation:
+
+### Check MCP Availability
+```bash
+# Check if WayOfTeams MCP is configured
+grep -l "wayofteams" ~/.config/opencode/opencode.json ~/.claude/.mcp.json 2>/dev/null
+```
+
+### MCP Ticket Operations
+When MCP is available, these operations can use WayOfTeams MCP tools:
+
+| Operation | MCP Tool | Fallback |
+|-----------|----------|----------|
+| List tickets | `tickets_list` | Read from `thoughts/` |
+| Get ticket | `tickets_get` | Read ticket file |
+| Create ticket | `tickets_create` | Write to `thoughts/` |
+| Update ticket | `tickets_update` | Edit ticket file |
+| Notifications | `team_notifications` | curl localhost:6969 |
+
+### MCP + File Hybrid Approach
+1. Try MCP first: `tickets_create` via WayOfTeams
+2. Also write to local `thoughts/` as backup
+3. If MCP fails, fall back to file-only
+
+**Always keep file-based operations as fallback.** MCP is additive, not a replacement.
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

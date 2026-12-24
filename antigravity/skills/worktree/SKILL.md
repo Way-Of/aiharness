@@ -1,7 +1,7 @@
 ---
 name: worktree
 description: Manage git worktrees for parallel development workflows integrated with the harness ticket system. Use when the user mentions worktrees, wants to work on multiple branches simultaneously, asks about parallel development, or wants to create an isolated workspace for a ticket or feature. Uses run_shell_command for git operations.
-allowed-tools: read, bash, glob, grep
+allowed-tools: read,bash,glob,grep
 ---
 
 # Git Worktree Manager
@@ -123,3 +123,9 @@ Present per-worktree blocks with all fields.
 4. **Branch cleanup** — check `git branch --merged $DEFAULT_BRANCH | grep <branch>`:
    - Merged → offer `git branch -d <branch>`
    - Not merged → inform user the branch is retained
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

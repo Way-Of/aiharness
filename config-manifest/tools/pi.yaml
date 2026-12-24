@@ -492,6 +492,16 @@ components:
     files:
     - src: pi/agent/prompts/ticket-create.md
       dest: prompts/ticket-create.md
+  prompt/fixes-bump:
+    description: Bump version across project files
+    files:
+    - src: pi/agent/prompts/fixes-bump.md
+      dest: prompts/fixes-bump.md
+  prompt/fixes-create:
+    description: Create fix note entry
+    files:
+    - src: pi/agent/prompts/fixes-create.md
+      dest: prompts/fixes-create.md
   prompt/standup:
     description: Generate daily standup entries
     files:
@@ -502,3 +512,294 @@ components:
     files:
     - src: pi/agent/skills/sales/SKILL.md
       dest: skills/sales/SKILL.md
+  skill/rules-manager:
+    description: Rules Manager skill
+    files:
+    - src: pi/agent/skills/rules-manager/SKILL.md
+      dest: skills/rules-manager/SKILL.md
+  prompt/rules:
+    description: Rules management prompt
+    files:
+    - src: pi/agent/prompts/rules.md
+      dest: prompts/rules.md
+  skill/ticket-organization:
+    description: Proactively organize tickets across all namespaces — auto-audit,
+      archive management, naming enforcement, orphan detection, cross-project consistency,
+      TODO.md regeneration
+    files:
+    - src: pi/agent/skills/ticket-organization/SKILL.md
+      dest: skills/ticket-organization/SKILL.md
+  skill/alliner-compliance-check:
+    description: Deep compliance validation for existing f-rr-d projects
+    files:
+    - src: pi/agent/skills/alliner-compliance-check/SKILL.md
+      dest: skills/alliner-compliance-check/SKILL.md
+
+
+  skill/investor-ready-doc-gen:
+    description: Generate investor-ready documentation for any project
+    files:
+    - src: pi/agent/skills/investor-ready-doc-gen/SKILL.md
+      dest: skills/investor-ready-doc-gen/SKILL.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/examples/opticat_config.yaml
+      dest: skills/investor-ready-doc-gen/assets/examples/opticat_config.yaml
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/examples/wow_config.yaml
+      dest: skills/investor-ready-doc-gen/assets/examples/wow_config.yaml
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/pdf/design-template.yaml
+      dest: skills/investor-ready-doc-gen/assets/pdf/design-template.yaml
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/pdf/investor-theme.css
+      dest: skills/investor-ready-doc-gen/assets/pdf/investor-theme.css
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/schema/investor_config.schema.yaml
+      dest: skills/investor-ready-doc-gen/assets/schema/investor_config.schema.yaml
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/changelog.md
+      dest: skills/investor-ready-doc-gen/assets/templates/changelog.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/index.md
+      dest: skills/investor-ready-doc-gen/assets/templates/index.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/todo.md
+      dest: skills/investor-ready-doc-gen/assets/templates/todo.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/company/business_plan.md
+      dest: skills/investor-ready-doc-gen/assets/templates/company/business_plan.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/company/company_overview.md
+      dest: skills/investor-ready-doc-gen/assets/templates/company/company_overview.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/company/organizational_chart.md
+      dest: skills/investor-ready-doc-gen/assets/templates/company/organizational_chart.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/company/team_bios.md
+      dest: skills/investor-ready-doc-gen/assets/templates/company/team_bios.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/company/team_values.md
+      dest: skills/investor-ready-doc-gen/assets/templates/company/team_values.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/costs/alignment_summary.md
+      dest: skills/investor-ready-doc-gen/assets/templates/costs/alignment_summary.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/costs/cloud_costs.md
+      dest: skills/investor-ready-doc-gen/assets/templates/costs/cloud_costs.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/costs/cost_analysis.md
+      dest: skills/investor-ready-doc-gen/assets/templates/costs/cost_analysis.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/costs/detailed_breakdown.md
+      dest: skills/investor-ready-doc-gen/assets/templates/costs/detailed_breakdown.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/costs/hardware_costs.md
+      dest: skills/investor-ready-doc-gen/assets/templates/costs/hardware_costs.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/costs/setup_legal_costs.md
+      dest: skills/investor-ready-doc-gen/assets/templates/costs/setup_legal_costs.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/costs/team_tooling_costs.md
+      dest: skills/investor-ready-doc-gen/assets/templates/costs/team_tooling_costs.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/executive/executive_summary.md
+      dest: skills/investor-ready-doc-gen/assets/templates/executive/executive_summary.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/executive/investment_thesis.md
+      dest: skills/investor-ready-doc-gen/assets/templates/executive/investment_thesis.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/executive/white_paper.md
+      dest: skills/investor-ready-doc-gen/assets/templates/executive/white_paper.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/financial/README.md
+      dest: skills/investor-ready-doc-gen/assets/templates/financial/README.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/financial/cap_table.md
+      dest: skills/investor-ready-doc-gen/assets/templates/financial/cap_table.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/financial/cost_analysis.md
+      dest: skills/investor-ready-doc-gen/assets/templates/financial/cost_analysis.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/financial/historical_financials.md
+      dest: skills/investor-ready-doc-gen/assets/templates/financial/historical_financials.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/financial/master_financial_model.md
+      dest: skills/investor-ready-doc-gen/assets/templates/financial/master_financial_model.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/financial/revenue_model.md
+      dest: skills/investor-ready-doc-gen/assets/templates/financial/revenue_model.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/financial/seed_allocation_plan.md
+      dest: skills/investor-ready-doc-gen/assets/templates/financial/seed_allocation_plan.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/legal/advisor_board_contract.md
+      dest: skills/investor-ready-doc-gen/assets/templates/legal/advisor_board_contract.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/legal/angel_investor_contract.md
+      dest: skills/investor-ready-doc-gen/assets/templates/legal/angel_investor_contract.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/legal/intellectual_property.md
+      dest: skills/investor-ready-doc-gen/assets/templates/legal/intellectual_property.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/legal/shareholder_agreement.md
+      dest: skills/investor-ready-doc-gen/assets/templates/legal/shareholder_agreement.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/legal/vc_investor_contract.md
+      dest: skills/investor-ready-doc-gen/assets/templates/legal/vc_investor_contract.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/README.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/README.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/competitive_analysis.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/competitive_analysis.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/deep_research.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/deep_research.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/go_to_market_strategy.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/go_to_market_strategy.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/market_research.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/market_research.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/partnership_strategy.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/partnership_strategy.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/product_roadmap.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/product_roadmap.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/market/research_prompt.md
+      dest: skills/investor-ready-doc-gen/assets/templates/market/research_prompt.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/operations/client_overview.md
+      dest: skills/investor-ready-doc-gen/assets/templates/operations/client_overview.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/operations/kpi_dashboard.md
+      dest: skills/investor-ready-doc-gen/assets/templates/operations/kpi_dashboard.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/operations/venture_studio_strategy.md
+      dest: skills/investor-ready-doc-gen/assets/templates/operations/venture_studio_strategy.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/pitch_deck/master_deck.md
+      dest: skills/investor-ready-doc-gen/assets/templates/pitch_deck/master_deck.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/pitch_deck/one_pager.md
+      dest: skills/investor-ready-doc-gen/assets/templates/pitch_deck/one_pager.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/pitch_deck/pitch_script.md
+      dest: skills/investor-ready-doc-gen/assets/templates/pitch_deck/pitch_script.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/pitch_deck/send_ahead_deck.md
+      dest: skills/investor-ready-doc-gen/assets/templates/pitch_deck/send_ahead_deck.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/pitch_deck/supporting_slides.md
+      dest: skills/investor-ready-doc-gen/assets/templates/pitch_deck/supporting_slides.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/technical/demo_presentation_slides.md
+      dest: skills/investor-ready-doc-gen/assets/templates/technical/demo_presentation_slides.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/technical/demo_script.md
+      dest: skills/investor-ready-doc-gen/assets/templates/technical/demo_script.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/technical/demo_use_case_scenarios.md
+      dest: skills/investor-ready-doc-gen/assets/templates/technical/demo_use_case_scenarios.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/technical/demo_video_links.md
+      dest: skills/investor-ready-doc-gen/assets/templates/technical/demo_video_links.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/technical/product_functionality.md
+      dest: skills/investor-ready-doc-gen/assets/templates/technical/product_functionality.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/technical/technical_overview.md
+      dest: skills/investor-ready-doc-gen/assets/templates/technical/technical_overview.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/venture_studio/README.md
+      dest: skills/investor-ready-doc-gen/assets/templates/venture_studio/README.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/templates/venture_studio/venture_studio_strategy.md
+      dest: skills/investor-ready-doc-gen/assets/templates/venture_studio/venture_studio_strategy.md
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/verticals/VERTICAL_TEMPLATE.yaml
+      dest: skills/investor-ready-doc-gen/assets/verticals/VERTICAL_TEMPLATE.yaml
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/verticals/construction_software/market_reference.yaml
+      dest: skills/investor-ready-doc-gen/assets/verticals/construction_software/market_reference.yaml
+    - src: pi/agent/skills/investor-ready-doc-gen/assets/verticals/hvac_optimization/market_reference.yaml
+      dest: skills/investor-ready-doc-gen/assets/verticals/hvac_optimization/market_reference.yaml
+
+  skill/wayofteams-mcp:
+    description: Wayofteams Mcp integration via WayOfTeams MCP
+    files:
+    - src: pi/agent/skills/wayofteams-mcp/SKILL.md
+      dest: skills/wayofteams-mcp/SKILL.md
+
+  skill/anchor-memory:
+    description: Anchor Memory integration via WayOfTeams MCP
+    files:
+    - src: pi/agent/skills/anchor-memory/SKILL.md
+      dest: skills/anchor-memory/SKILL.md
+
+  skill/teams:
+    description: WayOfTeams team context integration
+    files:
+    - src: pi/agent/skills/teams/SKILL.md
+      dest: skills/teams/SKILL.md
+
+  skill/build-tool-orchestrate:
+    description: Build Tool Orchestrate
+    files:
+    - src: pi/agent/skills/build-tool-orchestrate/SKILL.md
+      dest: skills/build-tool-orchestrate/SKILL.md
+
+  skill/complete:
+    description: Complete
+    files:
+    - src: pi/agent/skills/complete/SKILL.md
+      dest: skills/complete/SKILL.md
+
+  skill/cto-dashboard:
+    description: Cto Dashboard
+    files:
+    - src: pi/agent/skills/cto-dashboard/SKILL.md
+      dest: skills/cto-dashboard/SKILL.md
+
+  skill/docs-sync-updater:
+    description: Docs Sync Updater
+    files:
+    - src: pi/agent/skills/docs-sync-updater/SKILL.md
+      dest: skills/docs-sync-updater/SKILL.md
+
+  skill/interview:
+    description: Interview
+    files:
+    - src: pi/agent/skills/interview/SKILL.md
+      dest: skills/interview/SKILL.md
+
+  skill/observability-driven-development:
+    description: Observability Driven Development
+    files:
+    - src: pi/agent/skills/observability-driven-development/SKILL.md
+      dest: skills/observability-driven-development/SKILL.md
+
+  skill/otel-collector:
+    description: Otel Collector
+    files:
+    - src: pi/agent/skills/otel-collector/SKILL.md
+      dest: skills/otel-collector/SKILL.md
+
+  skill/otel-instrument:
+    description: Otel Instrument
+    files:
+    - src: pi/agent/skills/otel-instrument/SKILL.md
+      dest: skills/otel-instrument/SKILL.md
+
+  skill/otel-instrumentation:
+    description: Otel Instrumentation
+    files:
+    - src: pi/agent/skills/otel-instrumentation/SKILL.md
+      dest: skills/otel-instrumentation/SKILL.md
+
+  skill/otel-ottl:
+    description: Otel Ottl
+    files:
+    - src: pi/agent/skills/otel-ottl/SKILL.md
+      dest: skills/otel-ottl/SKILL.md
+
+  skill/otel-semantic-conventions:
+    description: Otel Semantic Conventions
+    files:
+    - src: pi/agent/skills/otel-semantic-conventions/SKILL.md
+      dest: skills/otel-semantic-conventions/SKILL.md
+
+  skill/team-setup:
+    description: Team Setup
+    files:
+    - src: pi/agent/skills/team-setup/SKILL.md
+      dest: skills/team-setup/SKILL.md
+
+  skill/ticket-context:
+    description: Ticket Context
+    files:
+    - src: pi/agent/skills/ticket-context/SKILL.md
+      dest: skills/ticket-context/SKILL.md
+
+  skill/ticket-create:
+    description: Ticket Create
+    files:
+    - src: pi/agent/skills/ticket-create/SKILL.md
+      dest: skills/ticket-create/SKILL.md
+
+  skill/validate-telemetry:
+    description: Validate Telemetry
+    files:
+    - src: pi/agent/skills/validate-telemetry/SKILL.md
+      dest: skills/validate-telemetry/SKILL.md
+
+  skill/womono-validate-manifest:
+    description: Womono Validate Manifest
+    files:
+    - src: pi/agent/skills/womono-validate-manifest/SKILL.md
+      dest: skills/womono-validate-manifest/SKILL.md
+
+  skill/work:
+    description: Work
+    files:
+    - src: pi/agent/skills/work/SKILL.md
+      dest: skills/work/SKILL.md
+
+  skill/worktree:
+    description: Worktree
+    files:
+    - src: pi/agent/skills/worktree/SKILL.md
+      dest: skills/worktree/SKILL.md
+
+  skill/validate-implementation:
+    description: Validate Implementation
+    files:
+    - src: pi/agent/skills/validate-implementation/SKILL.md
+      dest: skills/validate-implementation/SKILL.md
+
+  skill/help:
+    description: Unified help system
+    files:
+    - src: pi/agent/skills/help/SKILL.md
+      dest: skills/help/SKILL.md

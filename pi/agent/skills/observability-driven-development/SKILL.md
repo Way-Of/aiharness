@@ -2,7 +2,12 @@
 name: observability-driven-development
 description: Observability Driven Development (ODD) — design the trace before the feature. Auto-activates when the user wants to "drive with observability", "ODD", "instrument first", "narrative-first", "telemetry-driven", or wants to set up a local OTel feedback loop with the Aspire dashboard. Pairs with /validate_telemetry to verify behaviour against a written narrative.
 
-allowed-tools: read, bash, glob, write, replace
+allowed-tools:
+  - read
+  - bash
+  - glob
+  - write
+  - replace
 ---
 
 # Observability Driven Development (ODD)
@@ -138,3 +143,9 @@ output. The user decides what to fix.
 - [narrative.md](narrative.md) — narrative spec format
 - [loop.md](loop.md) — the inner loop with examples
 - [local-setup.md](local-setup.md) — Aspire dashboard, MCP, fallbacks
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

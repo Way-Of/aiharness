@@ -1,11 +1,16 @@
 ---
 name: womonodeploy
-description: >-
-  Release and update npm packages across the WoM ecosystem. Handles version
-  bumping, README/docs updates, npm publish, git commit/push, permission
-  workarounds (EACCES), and production mode configuration. Knows the full
-  release workflow for @wayofmono/* packages.
-allowed-tools: read, write, edit, bash, grep, glob, todowrite, task, question
+description: Release and update npm packages across the WoM ecosystem. Handles version bumping, README/docs updates, npm publish, git commit/push, permission workarounds (EACCES), and production mode configuration. Knows the full release workflow for @wayofmono/* packages.
+allowed-tools:
+  - read
+  - write
+  - edit
+  - bash
+  - grep
+  - glob
+  - todowrite
+  - task
+  - question
 ---
 
 # womonodeploy — Package Release & Deploy skill
@@ -156,3 +161,9 @@ Override: `PORT=8080 wodev`
 | `docs/fixes/wocode-fixes.md` | Wocode release notes |
 | `docs/fixes/wouser-fixes.md` | Wouser release notes |
 | `thoughts/wayofmono/shared/tickets/WOMONO-084-EXTRACT-UI-TO-WAYOFDEV-REPO.md` | Dashboard extraction ticket |
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

@@ -40,6 +40,12 @@ code or config silently — the report is the output.
 
 ```
 Ticket → /create_plan → [ODD: write narrative]
-       → /implement_plan → /validate_plan (correctness)
+       → /implement_plan → /validate_implementation (correctness)
        → /validate_telemetry (telemetry) → /commit
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

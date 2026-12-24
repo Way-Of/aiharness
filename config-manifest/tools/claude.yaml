@@ -7,6 +7,10 @@ components:
     files:
     - src: claude/README.md
       dest: README.md
+    - src: claude/settings.json
+      dest: settings.json
+    - src: claude/.mcp.json
+      dest: .mcp.json
   agents:
     description: Specialized subagents for claude
     files:
@@ -39,26 +43,6 @@ components:
     files:
     - src: claude/skills/README.md
       dest: skills/README.md
-  skill/create-plan:
-    description: Create Plan skill
-    files:
-    - src: claude/skills/create_plan/SKILL.md
-      dest: skills/create-plan/SKILL.md
-  skill/implement-plan:
-    description: Implement Plan skill
-    files:
-    - src: claude/skills/implement_plan/SKILL.md
-      dest: skills/implement-plan/SKILL.md
-  skill/init-harness:
-    description: Init Harness skill
-    files:
-    - src: claude/skills/init_harness/SKILL.md
-      dest: skills/init-harness/SKILL.md
-  skill/research-codebase:
-    description: Research Codebase skill
-    files:
-    - src: claude/skills/research_codebase/SKILL.md
-      dest: skills/research-codebase/SKILL.md
   skill/tdd:
     description: Tdd skill
     files:
@@ -74,74 +58,139 @@ components:
       dest: skills/tdd/refactoring.md
     - src: claude/skills/tdd/tests.md
       dest: skills/tdd/tests.md
-  skill/validate-plan:
+  skill/commit:
+    description: Create structured git commits
+    files:
+    - src: claude/skills/commit/SKILL.md
+      dest: skills/commit/SKILL.md
+  skill/debug:
+    description: Debug issues during manual testing or implementation
+    files:
+    - src: claude/skills/debug/SKILL.md
+      dest: skills/debug/SKILL.md
+  skill/knowledge:
+    description: knowledge skill
+    files:
+    - src: claude/skills/knowledge/SKILL.md
+      dest: skills/knowledge/SKILL.md
+  skill/standup:
+    description: standup skill
+    files:
+    - src: claude/skills/standup/SKILL.md
+      dest: skills/standup/SKILL.md
+  command/standup:
+    description: Generate daily standup entries
+    files:
+    - src: claude/commands/standup.md
+      dest: commands/standup.md
+  skill/sales:
+    description: Sales knowledge, playbooks, and competitive intelligence
+    files:
+    - src: claude/skills/sales/SKILL.md
+      dest: skills/sales/SKILL.md
+  skill/rules_manager:
+    description: Rules Manager skill
+    files:
+    - src: claude/skills/rules_manager/SKILL.md
+      dest: skills/rules_manager/SKILL.md
+  command/rules:
+    description: Rules management command
+    files:
+    - src: claude/commands/rules.md
+      dest: commands/rules.md
+  skill/alliner_compliance_check:
+    description: Deep compliance validation for existing f-rr-d projects
+    files:
+    - src: claude/skills/alliner_compliance_check/SKILL.md
+      dest: skills/alliner-compliance-check/SKILL.md
+  skill/create_plan:
+    description: Create Plan skill
+    files:
+    - src: claude/skills/create_plan/SKILL.md
+      dest: skills/create-plan/SKILL.md
+  skill/implement_plan:
+    description: Implement Plan skill
+    files:
+    - src: claude/skills/implement_plan/SKILL.md
+      dest: skills/implement-plan/SKILL.md
+  skill/init_harness:
+    description: Init Harness skill
+    files:
+    - src: claude/skills/init_harness/SKILL.md
+      dest: skills/init-harness/SKILL.md
+  skill/research_codebase:
+    description: Research Codebase skill
+    files:
+    - src: claude/skills/research_codebase/SKILL.md
+      dest: skills/research-codebase/SKILL.md
+  skill/validate_plan:
     description: Validate Plan skill
     files:
     - src: claude/skills/validate_plan/SKILL.md
       dest: skills/validate-plan/SKILL.md
-  skill/auto-ticket-creator:
+  skill/auto_ticket_creator:
     description: Auto Ticket Creator skill
     files:
     - src: claude/skills/auto_ticket_creator/SKILL.md
       dest: skills/auto-ticket-creator/SKILL.md
-  skill/backlog-groomer:
+  skill/backlog_groomer:
     description: Backlog Groomer skill
     files:
     - src: claude/skills/backlog_groomer/SKILL.md
       dest: skills/backlog-groomer/SKILL.md
-  skill/document-generation:
+  skill/document_generation:
     description: Document Generation skill
     files:
     - src: claude/skills/document_generation/SKILL.md
       dest: skills/document-generation/SKILL.md
-  skill/git-commit-helper:
+  skill/git_commit_helper:
     description: Git Commit Helper skill
     files:
     - src: claude/skills/git_commit_helper/SKILL.md
       dest: skills/git-commit-helper/SKILL.md
-  skill/help-command:
+  skill/help_command:
     description: Help Command skill
     files:
     - src: claude/skills/help_command/SKILL.md
       dest: skills/help-command/SKILL.md
-  skill/improve-codebase-architecture:
+  skill/improve_codebase_architecture:
     description: Improve Codebase Architecture skill
     files:
     - src: claude/skills/improve_codebase_architecture/SKILL.md
       dest: skills/improve-codebase-architecture/SKILL.md
-  skill/pr-description-generator:
+  skill/pr_description_generator:
     description: Pr Description Generator skill
     files:
     - src: claude/skills/pr_description_generator/SKILL.md
       dest: skills/pr-description-generator/SKILL.md
-  skill/prd-to-issues:
+  skill/prd_to_issues:
     description: Prd To Issues skill
     files:
     - src: claude/skills/prd_to_issues/SKILL.md
       dest: skills/prd-to-issues/SKILL.md
-  skill/ticket-manager:
+  skill/ticket_manager:
     description: Ticket Manager skill
     files:
     - src: claude/skills/ticket_manager/SKILL.md
       dest: skills/ticket-manager/SKILL.md
     - src: claude/skills/ticket_manager/assets/audit-tickets.js
       dest: skills/ticket-manager/assets/audit-tickets.js
-  skill/usage-rules:
+  skill/usage_rules:
     description: Usage Rules skill
     files:
     - src: claude/skills/usage_rules/SKILL.md
       dest: skills/usage-rules/SKILL.md
-  skill/write-a-prd:
+  skill/write_a_prd:
     description: Write A Prd skill
     files:
     - src: claude/skills/write_a_prd/SKILL.md
       dest: skills/write-a-prd/SKILL.md
-  skill/build-tool:
+  skill/build_tool:
     description: Universal component builder for all 7 AI coding tools
     files:
     - src: claude/skills/build_tool/SKILL.md
       dest: skills/build-tool/SKILL.md
-  skill/build-tool-skill:
+  skill/build_tool_skill:
     description: Unified skill builder, validator, adapter, and lifecycle manager
       for all 7 tools
     files:
@@ -163,70 +212,70 @@ components:
       dest: skills/build-tool-skill/assets/compliance-check.py
     - src: claude/skills/build_tool_skill/assets/adapter-generate.py
       dest: skills/build-tool-skill/assets/adapter-generate.py
-  skill/build-tool-agent:
+  skill/build_tool_agent:
     description: Unified agent builder for all 7 tools — deployed to Claude Code
     files:
     - src: claude/skills/build_tool_agent/SKILL.md
       dest: skills/build-tool-agent/SKILL.md
-  skill/build-tool-extension:
+  skill/build_tool_extension:
     description: Unified extension/plugin builder for all 7 tools — deployed to Claude
       Code
     files:
     - src: claude/skills/build_tool_extension/SKILL.md
       dest: skills/build-tool-extension/SKILL.md
-  skill/build-tool-tui:
+  skill/build_tool_tui:
     description: Unified TUI component builder for all 7 tools — deployed to Claude
       Code
     files:
     - src: claude/skills/build_tool_tui/SKILL.md
       dest: skills/build-tool-tui/SKILL.md
-  skill/build-tool-cli:
+  skill/build_tool_cli:
     description: Unified CLI reference for all 7 tools — deployed to Claude Code
     files:
     - src: claude/skills/build_tool_cli/SKILL.md
       dest: skills/build-tool-cli/SKILL.md
-  skill/build-tool-themes:
+  skill/build_tool_themes:
     description: Unified theme builder for all 7 tools — deployed to Claude Code
     files:
     - src: claude/skills/build_tool_themes/SKILL.md
       dest: skills/build-tool-themes/SKILL.md
-  skill/build-tool-prompts:
+  skill/build_tool_prompts:
     description: Unified prompt template builder for all 7 tools — deployed to Claude
       Code
     files:
     - src: claude/skills/build_tool_prompts/SKILL.md
       dest: skills/build-tool-prompts/SKILL.md
-  skill/build-tool-keybindings:
+  skill/build_tool_keybindings:
     description: Unified keybinding reference for all 7 tools — deployed to Claude
       Code
     files:
     - src: claude/skills/build_tool_keybindings/SKILL.md
       dest: skills/build-tool-keybindings/SKILL.md
-  skill/build-tool-config:
+  skill/build_tool_config:
     description: Unified configuration reference for all 7 tools — deployed to Claude
       Code
     files:
     - src: claude/skills/build_tool_config/SKILL.md
       dest: skills/build-tool-config/SKILL.md
-  skill/build-auto-ticket-creator:
+  skill/build_auto_ticket_creator:
     description: Monitor codebase, dependencies, and external sources to auto-create
       tickets for agent updates, skill updates, dep updates, security advisories
     files:
     - src: claude/skills/build_auto_ticket_creator/SKILL.md
       dest: skills/build-auto-ticket-creator/SKILL.md
-  skill/build-backlog-groomer:
+  skill/build_backlog_groomer:
     description: Product & Ticket Manager. Helps transform ideas/plans into structured
       tickets in thoughts/shared/tickets/ and maintains the project backlog.
     files:
     - src: claude/skills/build_backlog_groomer/SKILL.md
       dest: skills/build-backlog-groomer/SKILL.md
-  skill/self-documentation:
+  skill/self_documentation:
     description: Enables Wo to answer How do I...? and What's the command for...?
       questions by searching its own commands, skills, and documentation locally
     files:
     - src: claude/skills/self_documentation/SKILL.md
       dest: skills/self-documentation/SKILL.md
-  skill/ticket-executor:
+  skill/ticket_executor:
     description: Execute approved plans in phases, validating telemetry and committing
       changes after each phase completes successfully
     files:
@@ -234,62 +283,62 @@ components:
       dest: skills/ticket-executor/SKILL.md
     - src: claude/skills/ticket_executor/assets/audit-tickets.js
       dest: skills/ticket-executor/assets/audit-tickets.js
-  skill/validate-podman:
+  skill/validate_podman:
     description: Validate Podman/Quadlet configurations on Fedora
     files:
     - src: claude/skills/validate_podman/SKILL.md
       dest: skills/validate-podman/SKILL.md
-  skill/github-branch:
+  skill/github_branch:
     description: Create and manage GitHub feature branches from tickets with proper
       naming and protection
     files:
     - src: claude/skills/github_branch/SKILL.md
       dest: skills/github-branch/SKILL.md
-  skill/github-pr:
+  skill/github_pr:
     description: Create, manage, and review GitHub Pull Requests with ticket linking
       and template support
     files:
     - src: claude/skills/github_pr/SKILL.md
       dest: skills/github-pr/SKILL.md
-  skill/github-review:
+  skill/github_review:
     description: Review GitHub Pull Requests with structured feedback and CTO Dashboard
       integration
     files:
     - src: claude/skills/github_review/SKILL.md
       dest: skills/github-review/SKILL.md
-  skill/github-sync:
+  skill/github_sync:
     description: Sync feature branches with base branch, resolve conflicts, manage
       branch lifecycle
     files:
     - src: claude/skills/github_sync/SKILL.md
       dest: skills/github-sync/SKILL.md
-  skill/github-release:
+  skill/github_release:
     description: Create GitHub releases with changelog generation, version tagging,
       and automated publishing
     files:
     - src: claude/skills/github_release/SKILL.md
       dest: skills/github-release/SKILL.md
-  skill/github-issue:
+  skill/github_issue:
     description: Create, manage, and link GitHub Issues with tickets, bi-directional
       sync
     files:
     - src: claude/skills/github_issue/SKILL.md
       dest: skills/github-issue/SKILL.md
-  skill/runbook-manager:
+  skill/runbook_manager:
     description: Generate, update, and maintain production runbooks per project
     files:
     - src: claude/skills/runbook_manager/SKILL.md
       dest: skills/runbook-manager/SKILL.md
     - src: claude/skills/runbook_manager/assets/runbook-template.md
       dest: skills/runbook-manager/assets/runbook-template.md
-  skill/postmortem-manager:
+  skill/postmortem_manager:
     description: Generate incident postmortems with interactive flow and git metrics
     files:
     - src: claude/skills/postmortem_manager/SKILL.md
       dest: skills/postmortem-manager/SKILL.md
     - src: claude/skills/postmortem_manager/assets/postmortem-template.md
       dest: skills/postmortem-manager/assets/postmortem-template.md
-  skill/session-export:
+  skill/session_export:
     description: Capture working session as structured session history with git metrics
       and context
     files:
@@ -297,22 +346,17 @@ components:
       dest: skills/session-export/SKILL.md
     - src: claude/skills/session_export/assets/session-template.md
       dest: skills/session-export/assets/session-template.md
-  skill/fixes-create:
+  skill/fixes_create:
     description: Create fix note entry command
     files:
     - src: claude/skills/fixes_create/SKILL.md
       dest: skills/fixes-create/SKILL.md
-  skill/fixes-bump:
+  skill/fixes_bump:
     description: Bump version across project files command
     files:
     - src: claude/skills/fixes_bump/SKILL.md
       dest: skills/fixes-bump/SKILL.md
-  skill/commit:
-    description: Create structured git commits
-    files:
-    - src: claude/skills/commit/SKILL.md
-      dest: skills/commit/SKILL.md
-  skill/fixes-manager:
+  skill/fixes_manager:
     description: Cross-project fix/release notes and version manager. Creates, updates,
       bumps, validates, and syncs fix notes for WOMONO, WOW, OPT.
     files:
@@ -340,53 +384,312 @@ components:
       dest: skills/fixes-manager/assets/opticat/components.json
     - src: claude/skills/fixes_manager/assets/opticat/fix-note-template.md
       dest: skills/fixes-manager/assets/opticat/fix-note-template.md
-  skill/debug:
-    description: Debug issues during manual testing or implementation
-    files:
-    - src: claude/skills/debug/SKILL.md
-      dest: skills/debug/SKILL.md
-  skill/agents-md-manager:
+  skill/agents_md_manager:
     description: agents-md-manager skill
     files:
     - src: claude/skills/agents_md_manager/SKILL.md
       dest: skills/agents-md-manager/SKILL.md
-  skill/knowledge:
-    description: knowledge skill
-    files:
-    - src: claude/skills/knowledge/SKILL.md
-      dest: skills/knowledge/SKILL.md
-  skill/standup:
-    description: standup skill
-    files:
-    - src: claude/skills/standup/SKILL.md
-      dest: skills/standup/SKILL.md
-  command/create-plan:
+  command/create_plan:
     description: create-plan command
     files:
     - src: claude/commands/create-plan.md
       dest: commands/create-plan.md
-  command/implement-plan:
+  command/implement_plan:
     description: implement-plan command
     files:
     - src: claude/commands/implement-plan.md
       dest: commands/implement-plan.md
-  command/ticket-create:
+  command/ticket_create:
     description: ticket-create command
     files:
     - src: claude/commands/ticket-create.md
       dest: commands/ticket-create.md
-  command/validate-plan:
+  command/validate_plan:
     description: validate-plan command
     files:
     - src: claude/commands/validate-plan.md
       dest: commands/validate-plan.md
-  command/standup:
-    description: Generate daily standup entries
+  command/fixes_bump:
+    description: Bump version across project files
     files:
-    - src: claude/commands/standup.md
-      dest: commands/standup.md
-  skill/sales:
-    description: Sales knowledge, playbooks, and competitive intelligence
+    - src: claude/commands/fixes-bump.md
+      dest: commands/fixes-bump.md
+  command/fixes_create:
+    description: Create fix note entry
     files:
-    - src: claude/skills/sales/SKILL.md
-      dest: skills/sales/SKILL.md
+    - src: claude/commands/fixes-create.md
+      dest: commands/fixes-create.md
+  skill/ticket_organization:
+    description: Proactively organize tickets across all namespaces — auto-audit,
+      archive management, naming enforcement, orphan detection, cross-project consistency,
+      TODO.md regeneration
+    files:
+    - src: claude/skills/ticket_organization/SKILL.md
+      dest: skills/ticket_organization/SKILL.md
+
+
+  skill/investor_ready_doc_gen:
+    description: Generate investor-ready documentation for any project
+    files:
+    - src: claude/skills/investor_ready_doc_gen/SKILL.md
+      dest: skills/investor_ready_doc_gen/SKILL.md
+    - src: claude/skills/investor_ready_doc_gen/assets/examples/opticat_config.yaml
+      dest: skills/investor_ready_doc_gen/assets/examples/opticat_config.yaml
+    - src: claude/skills/investor_ready_doc_gen/assets/examples/wow_config.yaml
+      dest: skills/investor_ready_doc_gen/assets/examples/wow_config.yaml
+    - src: claude/skills/investor_ready_doc_gen/assets/pdf/investor-theme.css
+      dest: skills/investor_ready_doc_gen/assets/pdf/investor-theme.css
+    - src: claude/skills/investor_ready_doc_gen/assets/schema/investor_config.schema.yaml
+      dest: skills/investor_ready_doc_gen/assets/schema/investor_config.schema.yaml
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/changelog.md
+      dest: skills/investor_ready_doc_gen/assets/templates/changelog.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/index.md
+      dest: skills/investor_ready_doc_gen/assets/templates/index.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/todo.md
+      dest: skills/investor_ready_doc_gen/assets/templates/todo.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/company/business_plan.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/business_plan.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/company/company_overview.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/company_overview.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/company/organizational_chart.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/organizational_chart.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/company/team_bios.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/team_bios.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/company/team_values.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/team_values.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/costs/alignment_summary.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/alignment_summary.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/costs/cloud_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/cloud_costs.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/costs/cost_analysis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/cost_analysis.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/costs/detailed_breakdown.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/detailed_breakdown.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/costs/hardware_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/hardware_costs.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/costs/setup_legal_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/setup_legal_costs.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/costs/team_tooling_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/team_tooling_costs.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/executive/executive_summary.md
+      dest: skills/investor_ready_doc_gen/assets/templates/executive/executive_summary.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/executive/investment_thesis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/executive/investment_thesis.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/executive/white_paper.md
+      dest: skills/investor_ready_doc_gen/assets/templates/executive/white_paper.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/financial/README.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/README.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/financial/cap_table.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/cap_table.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/financial/cost_analysis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/cost_analysis.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/financial/historical_financials.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/historical_financials.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/financial/master_financial_model.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/master_financial_model.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/financial/revenue_model.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/revenue_model.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/financial/seed_allocation_plan.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/seed_allocation_plan.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/legal/advisor_board_contract.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/advisor_board_contract.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/legal/angel_investor_contract.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/angel_investor_contract.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/legal/intellectual_property.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/intellectual_property.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/legal/shareholder_agreement.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/shareholder_agreement.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/legal/vc_investor_contract.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/vc_investor_contract.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/README.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/README.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/competitive_analysis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/competitive_analysis.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/deep_research.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/deep_research.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/go_to_market_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/go_to_market_strategy.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/market_research.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/market_research.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/partnership_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/partnership_strategy.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/product_roadmap.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/product_roadmap.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/market/research_prompt.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/research_prompt.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/operations/client_overview.md
+      dest: skills/investor_ready_doc_gen/assets/templates/operations/client_overview.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/operations/kpi_dashboard.md
+      dest: skills/investor_ready_doc_gen/assets/templates/operations/kpi_dashboard.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/operations/venture_studio_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/operations/venture_studio_strategy.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/pitch_deck/master_deck.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/master_deck.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/pitch_deck/one_pager.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/one_pager.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/pitch_deck/pitch_script.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/pitch_script.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/pitch_deck/send_ahead_deck.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/send_ahead_deck.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/pitch_deck/supporting_slides.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/supporting_slides.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/technical/demo_presentation_slides.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_presentation_slides.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/technical/demo_script.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_script.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/technical/demo_use_case_scenarios.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_use_case_scenarios.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/technical/demo_video_links.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_video_links.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/technical/product_functionality.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/product_functionality.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/technical/technical_overview.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/technical_overview.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/venture_studio/README.md
+      dest: skills/investor_ready_doc_gen/assets/templates/venture_studio/README.md
+    - src: claude/skills/investor_ready_doc_gen/assets/templates/venture_studio/venture_studio_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/venture_studio/venture_studio_strategy.md
+    - src: claude/skills/investor_ready_doc_gen/assets/verticals/VERTICAL_TEMPLATE.yaml
+      dest: skills/investor_ready_doc_gen/assets/verticals/VERTICAL_TEMPLATE.yaml
+    - src: claude/skills/investor_ready_doc_gen/assets/verticals/construction_software/market_reference.yaml
+      dest: skills/investor_ready_doc_gen/assets/verticals/construction_software/market_reference.yaml
+    - src: claude/skills/investor_ready_doc_gen/assets/verticals/hvac_optimization/market_reference.yaml
+      dest: skills/investor_ready_doc_gen/assets/verticals/hvac_optimization/market_reference.yaml
+
+  skill/wayofteams-mcp:
+    description: Wayofteams Mcp integration via WayOfTeams MCP
+    files:
+    - src: claude/skills/wayofteams_mcp/SKILL.md
+      dest: skills/wayofteams_mcp/SKILL.md
+
+  skill/anchor-memory:
+    description: Anchor Memory integration via WayOfTeams MCP
+    files:
+    - src: claude/skills/anchor_memory/SKILL.md
+      dest: skills/anchor_memory/SKILL.md
+
+  skill/teams:
+    description: WayOfTeams team context integration
+    files:
+    - src: claude/skills/teams/SKILL.md
+      dest: skills/teams/SKILL.md
+
+  skill/build-tool-orchestrate:
+    description: Build Tool Orchestrate
+    files:
+    - src: claude/skills/build_tool_orchestrate/SKILL.md
+      dest: skills/build_tool_orchestrate/SKILL.md
+
+  skill/complete:
+    description: Complete
+    files:
+    - src: claude/skills/complete/SKILL.md
+      dest: skills/complete/SKILL.md
+
+  skill/cto-dashboard:
+    description: Cto Dashboard
+    files:
+    - src: claude/skills/cto_dashboard/SKILL.md
+      dest: skills/cto_dashboard/SKILL.md
+
+  skill/docs-sync-updater:
+    description: Docs Sync Updater
+    files:
+    - src: claude/skills/docs_sync_updater/SKILL.md
+      dest: skills/docs_sync_updater/SKILL.md
+
+  skill/interview:
+    description: Interview
+    files:
+    - src: claude/skills/interview/SKILL.md
+      dest: skills/interview/SKILL.md
+
+  skill/observability-driven-development:
+    description: Observability Driven Development
+    files:
+    - src: claude/skills/observability_driven_development/SKILL.md
+      dest: skills/observability_driven_development/SKILL.md
+
+  skill/otel-collector:
+    description: Otel Collector
+    files:
+    - src: claude/skills/otel_collector/SKILL.md
+      dest: skills/otel_collector/SKILL.md
+
+  skill/otel-instrument:
+    description: Otel Instrument
+    files:
+    - src: claude/skills/otel_instrument/SKILL.md
+      dest: skills/otel_instrument/SKILL.md
+
+  skill/otel-instrumentation:
+    description: Otel Instrumentation
+    files:
+    - src: claude/skills/otel_instrumentation/SKILL.md
+      dest: skills/otel_instrumentation/SKILL.md
+
+  skill/otel-ottl:
+    description: Otel Ottl
+    files:
+    - src: claude/skills/otel_ottl/SKILL.md
+      dest: skills/otel_ottl/SKILL.md
+
+  skill/otel-semantic-conventions:
+    description: Otel Semantic Conventions
+    files:
+    - src: claude/skills/otel_semantic_conventions/SKILL.md
+      dest: skills/otel_semantic_conventions/SKILL.md
+
+  skill/team-setup:
+    description: Team Setup
+    files:
+    - src: claude/skills/team_setup/SKILL.md
+      dest: skills/team_setup/SKILL.md
+
+  skill/ticket-context:
+    description: Ticket Context
+    files:
+    - src: claude/skills/ticket_context/SKILL.md
+      dest: skills/ticket_context/SKILL.md
+
+  skill/ticket-create:
+    description: Ticket Create
+    files:
+    - src: claude/skills/ticket_create/SKILL.md
+      dest: skills/ticket_create/SKILL.md
+
+  skill/validate-telemetry:
+    description: Validate Telemetry
+    files:
+    - src: claude/skills/validate_telemetry/SKILL.md
+      dest: skills/validate_telemetry/SKILL.md
+
+  skill/womono-validate-manifest:
+    description: Womono Validate Manifest
+    files:
+    - src: claude/skills/womono_validate_manifest/SKILL.md
+      dest: skills/womono_validate_manifest/SKILL.md
+
+  skill/work:
+    description: Work
+    files:
+    - src: claude/skills/work/SKILL.md
+      dest: skills/work/SKILL.md
+
+  skill/worktree:
+    description: Worktree
+    files:
+    - src: claude/skills/worktree/SKILL.md
+      dest: skills/worktree/SKILL.md
+
+  skill/validate-implementation:
+    description: Validate Implementation
+    files:
+    - src: claude/skills/validate_implementation/SKILL.md
+      dest: skills/validate_implementation/SKILL.md
+
+  skill/help:
+    description: Unified help system
+    files:
+    - src: claude/skills/help/SKILL.md
+      dest: skills/help/SKILL.md

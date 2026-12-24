@@ -1,7 +1,7 @@
 ---
 name: team_setup
 description: "Initialize and manage team configuration: developers, roles, projects, and ticket assignments"
-allowed-tools: Read, Write, Grep, Glob, Bash
+allowed-tools: Read Write Grep Glob Bash
 ---
 
 # Team Setup skill
@@ -30,10 +30,10 @@ Assign a ticket to a developer.
 
 | Role | Permissions |
 |------|-------------|
-| cto | Read-all, Write-all, approve-reviews, assign-any, manage-team |
-| lead | Read-project, Write-project, approve-reviews, assign-project, manage-skills |
-| senior | Read-project, Write-assigned, request-review, create-tickets |
-| junior | Read-assigned, Write-assigned, request-review, create-personal-tickets |
+| cto | read-all, write-all, approve-reviews, assign-any, manage-team |
+| lead | read-project, write-project, approve-reviews, assign-project, manage-skills |
+| senior | read-project, write-assigned, request-review, create-tickets |
+| junior | read-assigned, write-assigned, request-review, create-personal-tickets |
 
 ## Developer Structure
 
@@ -60,3 +60,9 @@ thoughts/
 │   │   ├── plans/
 │   │   └── research/
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

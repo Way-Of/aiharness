@@ -1,7 +1,7 @@
 ---
 name: self-documentation
 description: Enables Wo to answer "How do I...?" and "What's the command for...?" questions by searching its own commands, skills, and documentation locally
-allowed-tools: read, write, bash, glob, grep
+allowed-tools: read,write,bash,glob,grep
 ---
 
 # Self-Documentation skill
@@ -68,3 +68,9 @@ If no exact match found:
   }
 }
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

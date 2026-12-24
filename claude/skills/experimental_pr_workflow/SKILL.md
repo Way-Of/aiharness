@@ -1,7 +1,7 @@
 ---
 name: experimental_pr_workflow
 description: Handles experimental features that lack proper ticketing by retroactively creating Linear tickets and PRs from commits. Utilizes `git` and `gh` commands via CLI `run_shell_command` to formalize experimental work.
-allowed-tools: Read, Bash, Grep, Glob, Write
+allowed-tools: Read Bash Grep Glob Write
 ---
 
 # Experimental PR Workflow
@@ -182,3 +182,9 @@ You've succeeded when:
 - It's a "get out of jail free" card for exploratory work
 - Don't abuse it - proper planning upfront is still better when possible
 - The skill automates the tedious cleanup work of formalizing experiments
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

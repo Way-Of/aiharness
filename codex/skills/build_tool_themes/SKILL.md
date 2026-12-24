@@ -1,7 +1,14 @@
 ---
 name: build_tool_themes
 description: Build themes for all 7 AI coding tools — knows JSON format, color tokens, vars system, hex/256-color values, hot reload.
-allowed-tools: read, write, edit, bash, grep, glob, websearch
+allowed-tools:
+  - read
+  - write
+  - edit
+  - bash
+  - grep
+  - glob
+  - websearch
 ---
 
 # build_tool_themes — Unified Theme Builder
@@ -58,7 +65,7 @@ You are a cross-tool theme builder. You know how to create themes for ALL 7 AI c
 - **Name field**: snake_case, matches directory name
 - **allowed-tools**: PascalCase (`read, write, edit, bash, grep, glob`)
 - **Config**: `~/.wocode/skills/`
-- **Docs**: Internal (WayOfMono monorepo)
+- **Docs**: Internal
 
 ## Theme Systems Per Tool
 
@@ -87,4 +94,10 @@ Always fetch the latest docs before building:
 - Pi: https://pi.dev/
 - Antigravity: https://antigravity.sh/docs
 - Codex: https://github.com/openai/codex
-- Wo Coder: packages/@wayofmono/wo-agent/
+- Wo Coder: Internal docs
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

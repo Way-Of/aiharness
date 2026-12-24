@@ -1,7 +1,7 @@
 ---
 name: research_codebase
 description: Conduct comprehensive codebase research by delegating to parallel sub-agents and synthesizing findings using CLI tools.
-allowed-tools: Read, Write, Bash, Grep, Glob, Todowrite, Task, Google, Web, Search, Web, Fetch
+allowed-tools: Read Write Bash Grep Glob Todowrite Task Google Web Search Web Fetch
 disable-model-invocation: true
 ---
 
@@ -88,3 +88,9 @@ status: complete
 - Focus on finding concrete file paths and line numbers
 - Read files FULLY before spawning sub-tasks
 - Wait for ALL sub-agents before synthesizing
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

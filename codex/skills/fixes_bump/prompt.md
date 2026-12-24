@@ -1,4 +1,6 @@
-# Fixes Bump
+> **Platform**: Codex | **Skill**: fixes_bump | **Version**: 1.0.0
+>
+> _Auto-generated from canonical format. Do not edit directly._
 
 Bump the version across all project files using the fixes-manager skill.
 
@@ -6,7 +8,7 @@ Bump the version across all project files using the fixes-manager skill.
 `/fixes bump --project=<project> --version=<version>`
 
 ### Arguments
-- `--project` (required) — Project namespace: `womono`, `wow`, `opticat`
+- `--project` (required) — Project namespace (any project with `assets/<project>/version-config.json`)
 - `--version` (required) — Target version string (e.g. `1.8.0`)
 
 ## Process
@@ -16,3 +18,9 @@ Bump the version across all project files using the fixes-manager skill.
 4. Update each file's version field in the defined order
 5. Update fix notes and CHANGELOG
 6. Confirm the result with the user
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

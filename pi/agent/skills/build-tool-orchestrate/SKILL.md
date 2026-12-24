@@ -1,7 +1,14 @@
 ---
 name: build-tool-orchestrate
 description: Orchestrate domain experts to research and build components for all 7 AI coding tools — knows team coordination, domain expert dispatch, research workflows.
-allowed-tools: read, write, edit, bash, grep, glob, websearch
+allowed-tools:
+  - read
+  - write
+  - edit
+  - bash
+  - grep
+  - glob
+  - websearch
 ---
 
 # build_tool_orchestrate — Unified Orchestration skill
@@ -85,3 +92,9 @@ Always fetch the latest docs before building:
 - Antigravity: https://antigravity.sh/docs
 - Codex: https://github.com/openai/codex
 - Wo Coder: packages/@wayofmono/wo-agent/
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

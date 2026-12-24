@@ -1,10 +1,13 @@
 ---
 name: session_export
 description: "Capture the current working session and export as structured session history in the f-rr-d thoughts folder. Auto-captures git metrics, problems solved, files changed, commits, architecture decisions, and next steps. Follows canonical template at assets/session-template.md."
-allowed-tools: read, write, grep, glob, bash
+version: "1.0"
+tools: [read, write, grep, glob, bash]
+platforms: [opencode, claude, pi, wocode, antigravity, codex]
+allowed-tools: read,write,grep,glob,bash
 ---
 
-# Session Export skill
+# Session Export Skill
 
 Export working session history to `thoughts/<project>/docs/sessions/<YYYY-MM-DD>-<session-slug>.md`.
 
@@ -43,3 +46,33 @@ See `assets/session-template.md` — the source of truth for the output format.
 ## Git-History Mode
 
 `--from-git <range>` rebuilds the export from `git log` and `git diff` when agent context is no longer available. Sections that require agent reasoning (Problems Solved, Architecture Notes) are prompted fresh.
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

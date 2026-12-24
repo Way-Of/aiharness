@@ -1,8 +1,3 @@
----
-name: init-harness
-description: Initialize the AI Engineering Harness in a repository by running the tool's project memory init, then cloning the shared f-rr-d thoughts repo and setting up the standard directory structure. The f-rr-d repo is append-only — never delete, rename, or move anything inside thoughts/.
-allowed-tools: read, write, bash
----
 # Initialize Harness
 
 Initialize the AI Engineering Harness in this repository.
@@ -172,6 +167,7 @@ When the project already exists in f-rr-d, validate it against current standards
 
 #### 1. Required Structure Check
 ```bash
+# Check for required directories
 for dir in shared/tickets shared/plans shared/research docs enforcement-ticket; do
   [ -d "thoughts/${PROJECT_SLUG}/${dir}" ] || echo "MISSING: ${dir}/"
 done
@@ -180,12 +176,14 @@ If any required directories are missing, create them.
 
 #### 2. Ticket Template Check
 ```bash
+# Check if ticket template exists and is current
 ls thoughts/${PROJECT_SLUG}/shared/tickets/ticket-template.md 2>/dev/null || echo "MISSING: ticket-template.md"
-ls thoughts/shared/templates/ticket-template.md 2>/dev/null || echo "MISSING: shared/templates/ticket-template.md"
+# Also check shared/templates/
+ls thoughts/global/templates/ticket-template.md 2>/dev/null || echo "MISSING: shared/templates/ticket-template.md"
 ```
 If the ticket template is missing or outdated, copy from the canonical location:
 ```bash
-cp thoughts/shared/templates/ticket-template.md thoughts/${PROJECT_SLUG}/shared/tickets/
+cp thoughts/global/templates/ticket-template.md thoughts/${PROJECT_SLUG}/shared/tickets/
 ```
 
 #### 3. AGENTS.md Check
@@ -233,6 +231,8 @@ If not, run the tool's `/init` command. If this tool has no `/init`, create the 
 
 After the project memory file is created (or if it already exists), append a reference section listing all skills, commands, and agents installed by the AI Engineering Harness.
 
+**Skills Catalog Reference:** The complete skills catalog is maintained at `thoughts/wayofmono/docs/AI-Engineering-Harness-Skills-Catalog.md` (v1.7.16). It documents all 49 skills, 12 agents per tool, 5 commands/prompts per tool, and tool-specific extensions. Reference this catalog when listing available capabilities.
+
 Determine the tool's config directory installed by the harness (e.g., `~/.config/opencode/`, `~/.claude/`, `~/.config/opencode/`, `~/.pi/agent/`, `~/.wocode/`, `~/.antigravity/`, `~/.codex/`). Then discover skills, commands, and agents:
 
 ```bash
@@ -250,6 +250,8 @@ Append the following section to the project memory file:
 
 ```markdown
 ## Available Skills & Commands
+
+> **Full catalog:** See `thoughts/wayofmono/docs/AI-Engineering-Harness-Skills-Catalog.md` for detailed descriptions of all 49 skills, 12 agents, and 5 commands/prompts.
 
 ### Skills (auto-triggered by the AI Engineering Harness)
 <list each skill name from the discovery above, one per line>
@@ -350,7 +352,7 @@ First, examine the existing f-rr-d structure to understand the pattern. Look at 
 ```
 thoughts/${PROJECT_SLUG}/
 ├── shared/
-│   ├── tickets/        # Tickets (copy template from thoughts/shared/templates/ticket-template.md)
+│   ├── tickets/        # Tickets (copy template from thoughts/global/templates/ticket-template.md)
 │   ├── plans/          # Implementation plans
 │   └── research/       # Research documents
 ├── docs/
@@ -381,6 +383,21 @@ Create the core structure:
 mkdir -p thoughts/${PROJECT_SLUG}/shared/{tickets,plans,research}
 mkdir -p thoughts/${PROJECT_SLUG}/docs/{architecture,decisions,guides,references}
 mkdir -p thoughts/${PROJECT_SLUG}/enforcement-ticket
+mkdir -p thoughts/${PROJECT_SLUG}/rules
+```
+
+Copy template rules to the project:
+
+```bash
+# Copy template rules from shared templates
+if [ -d thoughts/global/rules ]; then
+  for template in thoughts/global/rules/*.md; do
+    if [ -f "$template" ]; then
+      filename=$(basename "$template")
+      cp "$template" "thoughts/${PROJECT_SLUG}/rules/$filename"
+    fi
+  done
+fi
 ```
 
 For internal projects, also create:
@@ -392,8 +409,8 @@ Copy the ticket template from the shared location:
 
 ```bash
 # Try current template path first, fall back to old path
-if [ -f thoughts/shared/templates/ticket-template.md ]; then
-  cp thoughts/shared/templates/ticket-template.md thoughts/${PROJECT_SLUG}/shared/tickets/
+if [ -f thoughts/global/templates/ticket-template.md ]; then
+  cp thoughts/global/templates/ticket-template.md thoughts/${PROJECT_SLUG}/shared/tickets/
 else
   cp thoughts/shared/tickets/ticket-template.md thoughts/${PROJECT_SLUG}/shared/tickets/ 2>/dev/null || true
 fi
@@ -440,16 +457,17 @@ Print the following summary:
 
 ### Available Agents
 The following agents are available via the AI Engineering Harness:
-- **codebase_analyzer** — Analyze implementation details, trace data flow
+- **scout** — Find files, understand code, quick analysis — use this for most code investigation tasks
 - **codebase_locator** — Find files/directories by feature or task
 - **codebase_pattern_finder** — Discover similar implementations and patterns
+- **codebase_analyzer** — Deep analysis of complex systems — trace data flow through 5+ files, understand intricate interactions
 - **thoughts_analyzer** — Extract insights from research documents
 - **thoughts_locator** — Discover documents in thoughts/ directory
 - **web_search_researcher** — Research information from web sources
 - **coder** — Implementation and code generation
 - **planner** — Architecture and implementation planning
 - **reviewer** — Code review and quality checks
-- **scout** — Fast codebase reconnaissance
+- **debugger** — Debug issues during testing — examines logs, state, git history to find root causes (read-only)
 - **netlify_troubleshooter** — Netlify CI/CD diagnostics and build pipeline
 
 Use `/help` to learn more about each agent.
@@ -459,13 +477,13 @@ Use `/help` to learn more about each agent.
    - `gh auth login` or configure a personal access token
    - Required for pushing tickets, plans, and research to f-rr-d
 2. Create your first ticket:
-   cp thoughts/shared/templates/ticket-template.md thoughts/${PROJECT_SLUG}/shared/tickets/PROJ-001-my-feature.md
+   cp thoughts/global/templates/ticket-template.md thoughts/${PROJECT_SLUG}/shared/tickets/PROJ-001-my-feature.md
 3. Generate a plan: /create_plan ...
 4. Implement: /implement_plan ...
 5. Commit: /commit
 
 ### Workflow
-Ticket → /create_plan → /implement_plan → /validate_plan → /commit
+Ticket → /create_plan → /validate_plan → /implement_plan → /validate_implementation → /commit
 ```
 
 **For client projects** (sanitized, no internal references):

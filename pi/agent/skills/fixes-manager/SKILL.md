@@ -4,7 +4,14 @@ description: "Cross-project fix/release notes manager. Creates, updates, diffs, 
 version: "1.0"
 tools: [read, write, edit, bash, grep, glob, websearch]
 platforms: [opencode, claude, pi, wocode, antigravity, codex]
-allowed-tools: read, write, edit, bash, grep, glob, websearch
+allowed-tools:
+  - read
+  - write
+  - edit
+  - bash
+  - grep
+  - glob
+  - websearch
 ---
 
 # fixes-manager — Cross-Project Fix Notes
@@ -17,7 +24,11 @@ Fix notes live in `thoughts/<project>/docs/fixes/`. The skill writes to the corr
 
 ## Project Discovery
 
-Projects are auto-discovered from `assets/<project-slug>/` directories. Each directory defines a project's fix note system. The skill reads these at runtime — no code changes needed to add a new project.
+Projects are discovered dynamically from `assets/<project>/` directories. Any directory under `assets/` with a valid `version-config.json` or `components.json` is treated as a supported project.
+
+To add a new project, create `assets/<project-slug>/` with the asset structure below.
+
+Fix notes for each project live in `thoughts/<project>/docs/fixes/`.
 
 ---
 
@@ -133,3 +144,9 @@ Per-project assets may extend this with additional sections.
 ## Related Skills
 
 - `ticket-manager` — Tickets reference fix notes
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

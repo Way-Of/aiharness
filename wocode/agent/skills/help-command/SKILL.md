@@ -1,7 +1,7 @@
 ---
-name: help_command
+name: help-command
 description: Unified /help system — skills, commands, agents, workflows, practices, search, onboarding
-allowed-tools: read, grep, glob, bash, write
+allowed-tools: read,grep,glob,bash,write
 ---
 
 # Help Command skill
@@ -25,7 +25,7 @@ categorized, up-to-date documentation for both AI agents and human developers.
 | `/help onboarding` | New developer quickstart |
 | `/help ticket` | Ticket workflow, naming conventions, namespaces |
 | `/help team` | Team setup |
-| `/help dashboard` | CTO Dashboard features |
+| `/help dashboard` | WayOfTeams features |
 | `/help --json <topic>` | Machine-readable JSON output |
 | `/help --markdown <topic>` | Markdown output (agent-friendly) |
 
@@ -35,7 +35,7 @@ categorized, up-to-date documentation for both AI agents and human developers.
 
 1. **Determine what they need**: Is it a skill listing, specific skill detail, command reference, workflow guidance, or onboarding?
 2. **Map to subcommand**: Use the table above to route to the right subcommand.
-3. **Load dynamically**: read from manifest.json for skills, agents/ directory for agents, SKILL.md frontmatter for details. Never hardcode.
+3. **Load dynamically**: Read from manifest.json for skills, agents/ directory for agents, SKILL.md frontmatter for details. Never hardcode.
 4. **Format output**: Use markdown structure for readability. Use the companion `help.ts` script for structured data when available.
 
 ### Dynamic Data Sources
@@ -90,3 +90,9 @@ deno run -A packages/@aiengineeringharness/codex/skills/help_command/help.ts --j
 - The `help.ts` companion script is NOT installed by ai-harness — run from the repo
 - All data is loaded dynamically at runtime — no hardcoded skill lists
 - Use `--markdown` flag when output is for AI agent consumption
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

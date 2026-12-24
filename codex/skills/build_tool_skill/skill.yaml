@@ -1,0 +1,10 @@
+name: build_tool_skill
+tools:
+- read
+- write
+- edit
+- bash
+- grep
+- glob
+- websearch
+version: 1.0.0

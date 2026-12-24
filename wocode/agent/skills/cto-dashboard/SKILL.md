@@ -1,12 +1,12 @@
 ---
-name: cto_dashboard
+name: wayofteams
 description: >-
   CTO dashboard with ticket overview, developer progress, review queue, and
   GitHub PR integration
-allowed-tools: 'read, grep, glob, bash, write'
+allowed-tools: read,grep,glob,bash,write
 ---
 
-# CTO Dashboard & Developer Reporting
+# WayOfTeams & Developer Reporting
 
 Provides a unified dashboard for CTO to review all tickets, track developer progress, and manage the review queue.
 
@@ -38,3 +38,9 @@ Provides a unified dashboard for CTO to review all tickets, track developer prog
 - `ai-harness cto review-queue` - List pending reviews
 - `ai-harness dev submit <ticket-id>` - Submit for review
 - `ai-harness dev status` - My tickets status
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

@@ -244,3 +244,9 @@ Always use `where` guards to prevent nil access:
 - SDK-side sensitive data prevention → `otel_instrumentation`
 - Collector pipelines → `otel_collector`
 - Attribute naming → `otel_semantic_conventions`
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

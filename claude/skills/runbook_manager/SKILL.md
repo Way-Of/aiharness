@@ -1,6 +1,9 @@
 ---
 name: runbook_manager
 description: "Generate, update, and maintain production runbooks per project in the f-rr-d thoughts folder. Generates from infra configs, deploy scripts, and team contacts. Follows canonical template at assets/runbook-template.md."
+version: "1.0"
+tools: [read, write, grep, glob, bash]
+platforms: [opencode, claude, pi, wocode, antigravity, codex]
 allowed-tools: Read Write Grep Glob Bash
 ---
 
@@ -38,3 +41,9 @@ See `assets/runbook-template.md` — the source of truth for the output format.
 Runbook sections are stored as discrete blocks with markers:
 - `<!-- AUTO -->` sections regenerated on `/update_runbook`
 - `<!-- MANUAL -->` sections preserved across updates
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

@@ -1,20 +1,15 @@
 ---
 name: help
 description: "Unified help system for all commands and skills. Delegates to the help-command skill."
-allowed-tools: Read, Bash, Glob, Grep
-disable-model-invocation: true
+allowed-tools: Read Write Bash Grep Glob
 ---
 
 # /help — Unified help system for all commands and skills
 
-Activates the [help-command](skills/help_command/SKILL.md) skill to perform this operation.
+Activates the [help-command](skills/help-command/SKILL.md) skill to perform this operation.
 
-## Usage
-```
-/help
-```
+## Context Reference
 
-## Process
-1. This command activates the `help-command` skill
-2. Follow that skill's workflow to complete the operation
-3. Report results to the user
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

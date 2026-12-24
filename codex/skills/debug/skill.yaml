@@ -1,8 +1,9 @@
+description: Debug issues during manual testing or implementation by examining logs,
+  state, and git history using CLI tools.
 name: debug
-description: "Debug issues during manual testing or implementation by examining logs, state, and git history using CLI tools."
-version: 1.0.0
 tools:
-  - read_file
-  - run_shell_command
-  - search_file_content
-  - glob
+- read
+- bash
+- grep
+- glob
+version: 1.0.0

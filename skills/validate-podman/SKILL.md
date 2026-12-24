@@ -11,7 +11,7 @@ Validates Podman Quadlet configurations for Fedora-based deployments.
 ## Reference Assets
 
 - `assets/FEDORA-PODMAN-GUIDE.md` - Fedora Podman & Quadlet Deep Dive
-- `assets/INFRASTRUCTURE.md` - WayOfMono Infrastructure Overview
+- `assets/INFRASTRUCTURE.md` - Infrastructure Overview
 
 ## Validation Checks
 
@@ -51,3 +51,8 @@ podman logs <container-name>
 ## Usage
 
 This skill auto-activates when working with Podman Quadlet files in `infra/quadlets/` or similar directories.
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

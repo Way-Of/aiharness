@@ -42,7 +42,7 @@ import { Transaction } from "./transaction.ts";
 import { generateReport, generateSanitizedReport, printReport, pushReport } from "./report.ts";
 
 /** Harness version — kept in sync with manifest.json & install.ps1 */
-const VERSION = "1.7.19";
+const VERSION = "1.8.2";
 
 function normalizeSlashes(p: string): string {
   if (Deno.build.os === "windows") return p.replace(/\\/g, "/");
@@ -279,8 +279,8 @@ async function loadManifest(sd: string, token: string | null): Promise<Manifest>
     const manifestUrl = cacheBustUrl(`${sd}manifest.json`);
     const resp = await fetchWithAuth(manifestUrl, token);
     if (!resp.ok) {
-      if ((resp.status === 403 || resp.status === 404) && !token) {
-        const cloneDir = Deno.build.os === "windows" ? "%TEMP%\\wom" : "/tmp/wom";
+if ((resp.status === 403 || resp.status === 404) && !token) {
+        const cloneDir = Deno.build.os === "windows" ? "%TEMP%\\aiharness" : "/tmp/aiharness";
         const sep = Deno.build.os === "windows" ? "\\" : "/";
         throw new Error(
           `Failed to fetch manifest (${resp.status}). If this is a private repository, clone and run locally:\n\n` +
@@ -389,27 +389,103 @@ function renderDiff(oldText: string, newText: string): string {
   return lines.join("\n");
 }
 
+async function showInteractiveMenu(): Promise<void> {
+  const logo = [
+    "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+    "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+    "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+    "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+    "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+    " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
+  ];
+  for (const line of logo) console.log(o(`  ${line}`));
+  console.log();
+  console.log(`  ${ob("⟡ AI HARNESS CLI")}  ${od("v" + VERSION)}\n`);
+
+  const menuItems = [
+    { key: "1", label: "Install all tools (safe)", desc: "prompts on conflict", cmd: "--tool=all" },
+    { key: "2", label: "Install all tools (merge)", desc: "preserves your configs", cmd: "--tool=all --merge" },
+    { key: "3", label: "Install all tools (destructive)", desc: "no prompts", cmd: "--tool=all --yes" },
+    { key: "4", label: "Install specific tool", desc: "choose which tool", cmd: null },
+    { key: "5", label: "Update harness", desc: "full sync", cmd: "--update" },
+    { key: "6", label: "Update CLI only", desc: "install/update binary", cmd: "--install-cli" },
+    { key: "7", label: "Run compliance check", desc: "validate all tools", cmd: "--compliance" },
+    { key: "8", label: "Show full help", desc: "all flags", cmd: null },
+    { key: "q", label: "Quit", desc: "", cmd: null },
+  ];
+
+  console.log(`  ${ob("▸ What would you like to do?")}\n`);
+  for (const item of menuItems) {
+    console.log(`  ${o("[" + item.key + "]")} ${C.bold}${item.label}${C.reset}  ${od(item.desc)}`);
+  }
+  console.log();
+
+  const input = (await readLine()).toLowerCase().trim();
+
+  const selected = menuItems.find(m => m.key === input);
+  if (!selected || selected.key === "q") {
+    console.log(`\n  ${od("bye!")}`);
+    return;
+  }
+
+  if (selected.key === "4") {
+    console.log(`\n  ${ob("▸ Which tool?")}\n`);
+    const tools = ["claude", "opencode", "pi", "wocode", "antigravity", "codex", "gemini", "all"];
+    for (const t of tools) {
+      console.log(`  ${o("·")} ${C.bold}${t}${C.reset}`);
+    }
+    console.log();
+    const toolInput = (await readLine()).toLowerCase().trim();
+    if (!tools.includes(toolInput)) {
+      console.log(`\n  ${cross()} Unknown tool: ${toolInput}`);
+      return;
+    }
+    console.log(`\n  ${o("►")} Running: ${C.bold}ai-harness --tool=${toolInput}${C.reset}\n`);
+    const cmd = new Deno.Command("ai-harness", {
+      args: ["--tool", toolInput],
+      stdin: "inherit", stdout: "inherit", stderr: "inherit",
+    });
+    const result = await cmd.output();
+    Deno.exit(result.success ? 0 : 1);
+  }
+
+  if (selected.key === "8") {
+    printHelp();
+    return;
+  }
+
+  const cmdArgs = selected.cmd!.split(" ");
+  console.log(`\n  ${o("►")} Running: ${C.bold}ai-harness ${selected.cmd}${C.reset}\n`);
+  const cmd = new Deno.Command("ai-harness", {
+    args: cmdArgs,
+    stdin: "inherit", stdout: "inherit", stderr: "inherit",
+  });
+  const result = await cmd.output();
+  Deno.exit(result.success ? 0 : 1);
+}
+
 async function promptConfirm(message: string): Promise<boolean> {
   return confirm(message);
 }
 
 function printHelp(): void {
+  // Tight-spaced, symmetrical "WAY OF" logo (exactly 54 characters wide)
   const logo = [
-    "██╗    ██╗ ██████╗     ███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗",
-    "██║    ██║██╔═══██╗    ████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗",
-    "██║ █╗ ██║██║   ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║",
-    "██║███╗██║██║   ██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║",
-    "╚███╔███╔╝╚██████╔╝    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝",
-    " ╚══╝╚══╝  ╚═════╝     ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝",
+    "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+    "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+    "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+    "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+    "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+    " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
   ];
   for (const line of logo) console.log(o(`  ${line}`));
   console.log();
-  console.log(`  ${ob("⟡ HARNESS CLI")}  ${od("ai-harness — all commands")}  ${od("─".repeat(20))}\n`);
-  console.log(`  ${o("┌")}${od("─".repeat(54))}${o("┐")}`);
-  console.log(`  ${o("│")}  ${C.bold}deno run -A <url> --tool=all --yes${C.reset}          ${o("│")}`);
-  console.log(`  ${o("│")}  ${C.bold}ai-harness --tool=claude${C.reset}                       ${o("│")}`);
-  console.log(`  ${o("│")}  ${C.bold}ai-harness --update${C.reset}                            ${o("│")}`);
-  console.log(`  ${o("│")}  ${C.bold}ai-harness --help${C.reset}                              ${o("│")}`);
+  console.log(`  ${ob("⟡ AI HARNESS CLI")}  ${od("ai-harness — engine commands")}  ${od("─".repeat(4))}\n`);
+  console.log(`  ${o("┌")}${od("─".repeat(54))}${o("│")}`);
+  console.log(`  ${o("│")}  ${C.bold}ai-harness --tool=all --merge${C.reset}${" ".repeat(21)}${o("│")}`);
+  console.log(`  ${o("│")}  ${C.bold}ai-harness --tool=claude${C.reset}${" ".repeat(28)}${o("│")}`);
+  console.log(`  ${o("│")}  ${C.bold}ai-harness --update${C.reset}${" ".repeat(33)}${o("│")}`);
+  console.log(`  ${o("│")}  ${C.bold}ai-harness --help${C.reset}${" ".repeat(35)}${o("│")}`);
   console.log(`  ${o("└")}${od("─".repeat(54))}${o("┘")}`);
   console.log();
 
@@ -419,16 +495,17 @@ function printHelp(): void {
       title: "quick start (one-liner)",
       items: [
         { cmd: `deno run -A ${INSTALL_URL} --install-cli`, desc: "Install CLI with Matrix output" },
-        { cmd: "ai-harness --tool=all --yes", desc: "Install all tool configs at once" },
+        { cmd: "ai-harness --tool=all --merge", desc: "Install all tools (safe — preserves your configs)" },
       ],
     },
     {
       title: "install & update",
       items: [
-        { cmd: "--tool=<name>", desc: "Install tool config (claude, opencode, pi, wocode, antigravity, codex, all)" },
+        { cmd: "--tool=<name>", desc: "Install tool config (claude, opencode, pi, wocode, antigravity, codex, gemini, all, auto)" },
         { cmd: "--install-cli", desc: "Install/update CLI binary with Matrix output" },
         { cmd: "--update", desc: "Full harness sync: CLI + docs + all tools + stale cleanup + validate" },
-        { cmd: "--yes, -y", desc: "Skip confirmation prompts" },
+        { cmd: "--yes, -y", desc: "Skip confirmation prompts (destructive)" },
+        { cmd: "--merge", desc: "Preserve user files: skip stale removal, skip settings, only update manifest files" },
         { cmd: "--dry-run, -n", desc: "Preview without writing files" },
         { cmd: "--skill=<name>", desc: "Specific component names to install (comma-separated)" },
         { cmd: "--interactive, -i", desc: "Interactive checkbox picker" },
@@ -439,22 +516,29 @@ function printHelp(): void {
       title: "maintenance",
       items: [
         { cmd: "--prune", desc: "Interactive: review & remove non-manifest skills across all tools" },
-        { cmd: "--purge[=<name>]", desc: "Nuclear cleanup: wipe ALL harness files from tool config dirs (no manifest needed)" },
-        { cmd: "--purge=all", desc: "Purge all 7 tool config directories at once" },
+        { cmd: "--purge[=<name>]", desc: "Nuclear cleanup: wipe ALL harness files from tool config dirs" },
         { cmd: "--check", desc: "Check installed version vs manifest" },
         { cmd: "--compliance", desc: "Validate all tools match manifest — no missing/stale/dangling files" },
         { cmd: "--uninstall=<name>", desc: "Remove installed files (claude, opencode, all, ...)" },
         { cmd: "--no-validate", desc: "Skip compliance validation after --update" },
+        { cmd: "--skip-binary", desc: "Skip CLI binary update in --update" },
       ],
     },
     {
       title: "sync & reporting",
       items: [
         { cmd: "--sync-docs", desc: "Sync canonical skills to all tool directories" },
-        { cmd: "--sync-docs --check", desc: "Preview skill sync without making changes" },
         { cmd: "--import-ref", desc: "Import ref skills/agents to all platforms" },
         { cmd: "--report-skills", desc: "Report local skills to dashboard telemetry API" },
         { cmd: "--report-url=<url>", desc: "Dashboard URL for skill reporting" },
+        { cmd: "--no-report", desc: "Disable telemetry reporting" },
+      ],
+    },
+    {
+      title: "debug & diagnostics",
+      items: [
+        { cmd: "--debug", desc: "Enable debug logging to file" },
+        { cmd: "--detect", desc: "Print platform-aware system report and exit" },
       ],
     },
     {
@@ -479,7 +563,7 @@ function printHelp(): void {
 
   console.log(`  ${ob("⟡ QUICK START")}\n`);
   console.log(`  ${o("1.")} ${C.bold}deno run -A <url> --install-cli${C.reset}`);
-  console.log(`  ${o("2.")} ${C.bold}ai-harness --tool=all --yes${C.reset}`);
+  console.log(`  ${o("2.")} ${C.bold}ai-harness --tool=all --merge${C.reset}  ${od("(safe — preserves your configs)")}`);
   console.log(`  ${o("3.")} ${C.bold}ai-harness --update${C.reset}`);
   console.log();
 }
@@ -649,7 +733,7 @@ async function collectFilePaths(dir: string, baseDir: string): Promise<string[]>
       let relPath = relative(baseDir, fullPath);
       if (Deno.build.os === "windows") relPath = relPath.replace(/\\/g, "/");
       if (entry.isDirectory) {
-        if (entry.name.startsWith(".")) continue; // skip hidden dirs (e.g., .system)
+        if (entry.name.startsWith(".") || entry.name === "node_modules") continue; // skip hidden dirs and node_modules
         results.push(...await collectFilePaths(fullPath, baseDir));
       } else if (entry.isFile) {
         results.push(relPath);
@@ -677,7 +761,19 @@ async function removeStaleFiles(
     installedFiles.push(...await collectFilePaths(join(targetDir, subdir), targetDir));
   }
 
-  const stalePaths = installedFiles.filter((f) => !expectedPaths.has(f));
+  const NEVER_DELETE = [
+    /\.bak\.\d+$/,      // Backup files
+    /\.custom\./,        // User customizations
+    /\/user\./,          // User-specific configs
+  ];
+
+  const stalePaths = installedFiles.filter((f) => {
+    if (expectedPaths.has(f)) return false;
+    for (const pattern of NEVER_DELETE) {
+      if (pattern.test(f)) return false;
+    }
+    return true;
+  });
   if (stalePaths.length === 0) return;
 
   console.log(`\n  ${od("┄")} ${opts.toolName}: ${yellow(String(stalePaths.length))} stale file(s) not in manifest:`);
@@ -787,9 +883,12 @@ interface InstallOptions {
   interactive: boolean;
   dryRun: boolean;
   yes: boolean;
+  merge: boolean; // Preserve user files: skip stale removal, skip settings, only update manifest files
   sd: string;
   token: string | null;
   local: boolean;
+  settingsPrompted?: boolean; // Track if settings prompt was already shown
+  settingsAccepted?: boolean; // Track the user's answer to settings prompt
 }
 
 function getProjectLocalTarget(tool: string): string {
@@ -973,18 +1072,32 @@ async function installTool(manifest: Manifest, toolName: string, opts: InstallOp
 
   for (const comp of selectedComponents) {
     // Warn before installing user-specific config files in the default flow
-    if (comp.name === "settings" && !opts.yes && opts.skills.length === 0) {
-      console.log(`\n  ⚠ The "settings" component contains tool-specific config files`);
-      console.log(`    (settings.json, .mcp.json) that may overwrite your existing settings.`);
-      if (opts.dryRun) {
-        console.log("  [dry-run] would prompt for confirmation");
-      } else {
-        const ok = await promptConfirm(`  Install settings component?`);
-        if (!ok) {
-          console.log("  Skipped settings component.");
-          skipped += comp.files.length;
-          continue;
+    if (comp.name === "settings") {
+      if (opts.yes || opts.merge) {
+        // With --yes or --merge, skip settings to preserve user configs
+        console.log(`  ${od("·")} settings  ${od("(skipped — use without --yes/--merge to review)")}`);
+        skipped += comp.files.length;
+        continue;
+      }
+      if (!opts.settingsPrompted) {
+        console.log(`\n  ⚠ The "settings" component contains tool-specific config files`);
+        console.log(`    (settings.json, .mcp.json) that may overwrite your existing settings.`);
+        if (opts.dryRun) {
+          console.log("  [dry-run] would prompt for confirmation");
+        } else {
+          const ok = await promptConfirm(`  Install settings component?`);
+          opts.settingsPrompted = true;
+          opts.settingsAccepted = ok;
+          if (!ok) {
+            console.log("  Skipped settings component.");
+            skipped += comp.files.length;
+            continue;
+          }
         }
+      } else if (!opts.settingsAccepted) {
+        // Already prompted and user said no - skip silently
+        skipped += comp.files.length;
+        continue;
       }
     }
 
@@ -1052,8 +1165,14 @@ async function installTool(manifest: Manifest, toolName: string, opts: InstallOp
       }
 
       if (existingContent !== null && existingContent !== srcContent) {
+        // Always backup before overwrite
+        const backupPath = destPath + `.bak.${Date.now()}`;
+        try {
+          await Deno.writeTextFile(backupPath, existingContent);
+          console.log(`  ${o("💾")} backed up  ${od(fileEntry.dest)} → ${od(basename(backupPath))}`);
+        } catch { /* non-fatal */ }
         console.log(`\n  ${o("⟁")} ${fileEntry.dest}  ${yellow("conflict")}  ${od("(incoming differs)")}`);
-        if (!opts.yes) {
+        if (!opts.yes && !opts.merge) {
           if (opts.dryRun) {
             console.log(`  ${od("[dry-run]")} would overwrite`);
             updatedCount++;
@@ -1086,8 +1205,8 @@ async function installTool(manifest: Manifest, toolName: string, opts: InstallOp
 
   console.log(`\n  ${o("└")} ${od(toolName)}: ${green(String(newCount))} NEW, ${green(String(updatedCount))} UPDATED, ${od(String(unchanged))} UNCHANGED, ${yellow(String(skipped))} SKIPPED`);
 
-  // Remove stale files not in manifest (only for full installs)
-  if (opts.skills.length === 0 && !opts.interactive) {
+  // Remove stale files not in manifest (only for full installs, skipped in merge mode)
+  if (opts.skills.length === 0 && !opts.interactive && !opts.merge) {
     await removeStaleFiles(targetDir, expectedPaths, {
       dryRun: opts.dryRun,
       yes: opts.yes,
@@ -1271,7 +1390,7 @@ async function installDeliveryPackage(
 
 const args = parseArgs(Deno.args, {
   string: ["tool", "skill", "dest", "mode", "report-url", "uninstall"],
-  boolean: ["interactive", "dry-run", "yes", "help", "check", "local", "import-ref", "sync-docs", "report-skills", "update", "no-validate", "prune", "install-cli", "compliance", "detect", "no-report", "debug", "purge"],
+  boolean: ["interactive", "dry-run", "yes", "help", "check", "local", "import-ref", "sync-docs", "report-skills", "update", "no-validate", "prune", "install-cli", "compliance", "detect", "no-report", "debug", "purge", "merge"],
   alias: { h: "help", n: "dry-run", y: "yes", i: "interactive", l: "local" },
 });
 
@@ -1659,12 +1778,12 @@ if (args["install-cli"]) {
     "https://raw.githubusercontent.com/Way-Of/aiharness/main/install.ts";
 
   const logo = [
-    "██╗    ██╗ ██████╗     ███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗",
-    "██║    ██║██╔═══██╗    ████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗",
-    "██║ █╗ ██║██║   ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║",
-    "██║███╗██║██║   ██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║",
-    "╚███╔███╔╝╚██████╔╝    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝",
-    " ╚══╝╚══╝  ╚═════╝     ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝",
+    "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+    "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+    "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+    "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+    "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+    " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
   ];
   for (const line of logo) console.log(o(`  ${line}`));
   console.log();
@@ -1702,17 +1821,17 @@ if (args["install-cli"]) {
       });
       await psCmd.output();
     } catch { /* non-admin — proceed anyway */ }
-    // Spawn next step directly via full path (bypasses PATH issue)
-    console.log(`  ${o("►")} ${C.bold}Running ai-harness --tool=all --yes...${C.reset}\n`);
-    const spawnCmd = new Deno.Command(binPath + "\\ai-harness.cmd", {
-      args: ["--tool=all", "--yes"],
-      stdin: "inherit", stdout: "inherit", stderr: "inherit",
-    });
-    const spawnResult = await spawnCmd.output();
-    Deno.exit(spawnResult.success ? 0 : 1);
+    console.log(`  ${o("►")} Next: ${C.bold}ai-harness --tool=all${C.reset}  ${od("(safe — prompts on conflict)")}`);
+    console.log(`  ${o("►")} Next: ${C.bold}ai-harness --tool=all --merge${C.reset}  ${od("(safe — preserves your configs)")}`);
+    console.log(`  ${o("►")} Next: ${C.bold}ai-harness --tool=all --yes${C.reset}  ${od("(destructive — no prompts)")}`);
+    console.log(`  ${o("►")} Update: ${C.bold}ai-harness --update${C.reset}`);
+    console.log();
+    Deno.exit(0);
   }
 
-  console.log(`  ${o("►")} Next: ${C.bold}ai-harness --tool=all --yes${C.reset}`);
+  console.log(`  ${o("►")} Next: ${C.bold}ai-harness --tool=all${C.reset}  ${od("(safe — prompts on conflict)")}`);
+  console.log(`  ${o("►")} Next: ${C.bold}ai-harness --tool=all --merge${C.reset}  ${od("(safe — preserves your configs)")}`);
+  console.log(`  ${o("►")} Next: ${C.bold}ai-harness --tool=all --yes${C.reset}  ${od("(destructive — no prompts)")}`);
   console.log(`  ${o("►")} Update: ${C.bold}ai-harness --update${C.reset}`);
   console.log();
   Deno.exit(0);
@@ -1780,12 +1899,12 @@ if (args.update) {
 
   // Logo
   const logo = [
-    "██╗    ██╗ ██████╗     ███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗",
-    "██║    ██║██╔═══██╗    ████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗",
-    "██║ █╗ ██║██║   ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║",
-    "██║███╗██║██║   ██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║",
-    "╚███╔███╔╝╚██████╔╝    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝",
-    " ╚══╝╚══╝  ╚═════╝     ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝",
+    "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+    "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+    "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+    "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+    "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+    " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
   ];
   for (const line of logo) console.log(o(`  ${line}`));
   console.log();
@@ -1872,11 +1991,12 @@ if (args.update) {
   console.log(`  ${ob("▸ STEP 3/4")}  ${od("Install/update " + Object.keys(manifest.tools).length + " tools")}`);
   console.log(`  ${od("─".repeat(40))}\n`);
   if (dryRun) {
-    console.log(`  ${od("[dry-run]")} would run: ${C.bold}ai-harness --tool=all${yes ? " --yes" : ""}${C.reset}\n`);
+    console.log(`  ${od("[dry-run]")} would run: ${C.bold}ai-harness --tool=all${yes ? " --yes" : ""}${Boolean(args.merge) ? " --merge" : ""}${C.reset}\n`);
     console.log(`  ${od("[dry-run]")} would remove stale files in all ${Object.keys(manifest.tools).length} target dirs\n`);
   } else {
     const runArgs = ["--tool=all"];
     if (yes) runArgs.push("--yes");
+    if (Boolean(args.merge)) runArgs.push("--merge");
     const runCmd = new Deno.Command("ai-harness", {
       args: runArgs, stdout: "inherit", stderr: "inherit",
     });
@@ -1935,12 +2055,12 @@ if (args.purge) {
   const homedir = Deno.env.get("HOME") ?? "";
 
   const logo = [
-    "██╗    ██╗ ██████╗     ███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗",
-    "██║    ██║██╔═══██╗    ████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗",
-    "██║ █╗ ██║██║   ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║",
-    "██║███╗██║██║   ██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║",
-    "╚███╔███╔╝╚██████╔╝    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝",
-    " ╚══╝╚══╝  ╚═════╝     ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝",
+    "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+    "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+    "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+    "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+    "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+    " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
   ];
   for (const l of logo) console.log(o(`  ${l}`));
   console.log();
@@ -1996,7 +2116,7 @@ if (args.purge) {
       }
       // Also check for version file
       if (!looksLikeConfig) {
-        try { const _ = await Deno.stat(join(targetDir, ".ai-harness-version")); looksLikeConfig = true; } catch { /* ok */ }
+        try { const _ = await Deno.stat(join(targetDir, ".harness-version")); looksLikeConfig = true; } catch { /* ok */ }
       }
     } catch { /* target dir doesn't exist */ }
 
@@ -2034,7 +2154,7 @@ if (args.purge) {
     }
 
     // Remove version marker and any harness config files
-    for (const extra of [".ai-harness-version"]) {
+    for (const extra of [".harness-version"]) {
       const path = join(targetDir, extra);
       if (args["dry-run"]) {
         console.log(`  would remove  ${extra}`);
@@ -2066,12 +2186,12 @@ if (args.uninstall) {
 
   // Matrix-style header
   const logo = [
-    "██╗    ██╗ ██████╗     ███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗",
-    "██║    ██║██╔═══██╗    ████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗",
-    "██║ █╗ ██║██║   ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║",
-    "██║███╗██║██║   ██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║",
-    "╚███╔███╔╝╚██████╔╝    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝",
-    " ╚══╝╚══╝  ╚═════╝     ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝",
+    "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+    "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+    "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+    "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+    "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+    " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
   ];
   for (const l of logo) console.log(o(`  ${l}`));
   console.log();
@@ -2178,7 +2298,7 @@ if (args.uninstall) {
         const dir = join(targetDir, subdir);
         try { await Deno.remove(dir, { recursive: true }); } catch { /* not found */ }
       }
-      const versionFile = join(targetDir, ".ai-harness-version");
+      const versionFile = join(targetDir, ".harness-version");
       try { await Deno.remove(versionFile); } catch { /* not found */ }
     }
 
@@ -2191,12 +2311,12 @@ if (args.uninstall) {
 
   if (!args["dry-run"]) {
     const farewell = [
-      "██╗    ██╗ ██████╗     ███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗",
-      "██║    ██║██╔═══██╗    ████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗",
-      "██║ █╗ ██║██║   ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║",
-      "██║███╗██║██║   ██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║",
-      "╚███╔███╔╝╚██████╔╝    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝",
-      " ╚══╝╚══╝  ╚═════╝     ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝",
+      "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+      "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+      "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+      "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+      "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+      " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
     ];
     for (const l of farewell) console.log(o(`  ${l}`));
     console.log();
@@ -2206,9 +2326,8 @@ if (args.uninstall) {
 }
 
 if (!args.tool && !args.uninstall && !args.purge) {
-  console.error("Error: --tool is required.\n");
-  printHelp();
-  Deno.exit(1);
+  await showInteractiveMenu();
+  Deno.exit(0);
 }
 
 // These are already declared at top level for handlers
@@ -2226,6 +2345,7 @@ const installOpts: InstallOptions = {
   interactive: Boolean(args.interactive),
   dryRun: Boolean(args["dry-run"]),
   yes: Boolean(args.yes),
+  merge: Boolean(args.merge),
   sd,
   token,
   local: Boolean(args.local),
@@ -2266,12 +2386,12 @@ if (!Boolean(args["dry-run"]) && toolsToInstall.length > 0) {
 
 // Matrix-style header
 const logo = [
-  "██╗    ██╗ ██████╗     ███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗",
-  "██║    ██║██╔═══██╗    ████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗",
-  "██║ █╗ ██║██║   ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║",
-  "██║███╗██║██║   ██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║",
-  "╚███╔███╔╝╚██████╔╝    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝",
-  " ╚══╝╚══╝  ╚═════╝     ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝",
+  "██╗    ██╗   █████╗   ██╗   ██╗     ██████╗   ███████╗",
+  "██║    ██║  ██╔══██╗  ╚██╗ ██╔╝    ██╔═══██╗  ██╔════╝",
+  "██║ █╗ ██║  ███████║   ╚████╔╝     ██║   ██║  █████╗  ",
+  "██║███╗██║  ██╔══██║    ╚██╔╝      ██║   ██║  ██╔══╝  ",
+  "╚███╔███╔╝  ██║  ██║     ██║       ╚███████╝  ██║     ",
+  " ╚══╝╚══╝   ╚═╝  ╚═╝     ╚═╝        ╚══════╝  ╚═╝     ",
 ];
 for (const line of logo) console.log(o(`  ${line}`));
 console.log();

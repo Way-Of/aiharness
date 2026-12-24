@@ -1,7 +1,7 @@
 ---
 name: create_plan
 description: Create detailed, actionable implementation plans through an interactive, iterative process, leveraging CLI tools for research and documentation.
-allowed-tools: Read, Write, Bash, Glob, Grep, Todowrite, Task
+allowed-tools: Read Write Bash Glob Grep Todowrite Task
 disable-model-invocation: true
 ---
 
@@ -48,8 +48,14 @@ Tip: You can also invoke this command with a ticket file directly: `/create_plan
 1. **Read all mentioned files immediately and FULLY**
 2. **Delegate to `scout`** for rapid initial codebase reconnaissance — faster than deep investigation when you need to orient yourself.
 3. **Delegate to research agents** (e.g., `codebase_investigator`, `codebase_locator`, `codebase_pattern_finder`) for deeper context gathering.
-4. **Read all files identified by research tasks**
-5. **Present informed understanding with focused questions**
+4. **Load applicable rules** from:
+   - `thoughts/<project>/rules/` (project-specific)
+   - `thoughts/global/rules/` (global fallback)
+   - Platform-specific rules (`.claude/rules/`, etc.)
+   
+   Rules define constraints, coding standards, and architectural guidelines that the plan must respect.
+5. **Read all files identified by research tasks**
+6. **Present informed understanding with focused questions**
 
 ### Step 2: Research & Discovery
 
@@ -97,6 +103,16 @@ Write the plan to `thoughts/plans/{descriptive_name}.md` using this template:
 ## What We're NOT Doing
 [Explicitly list out-of-scope items]
 
+## Rules Compliance
+
+| Rule | Status | Notes |
+|------|--------|-------|
+| coding-standards | ✅ Compliant | Plan follows style guide |
+| naming-conventions | ✅ Compliant | Names match patterns |
+| testing-requirements | ⚠️ Review | Tests needed for new code |
+| security-guidelines | ✅ Compliant | No security concerns |
+| deployment-rules | ✅ Compliant | Deployment plan included |
+
 ## Implementation Approach
 [High-level strategy and reasoning]
 
@@ -133,6 +149,23 @@ Write the plan to `thoughts/plans/{descriptive_name}.md` using this template:
 
 Continue refining until the user is satisfied.
 
+### Step 6: MANDATORY VALIDATION GATE
+
+**STOP. Do NOT proceed to implementation.**
+
+After the plan is finalized:
+
+1. **Present the complete plan** to the user with a summary
+2. **Ask for explicit approval**: "Do you approve this plan? Reply 'approve' to proceed or request changes."
+3. **Wait for user response** — do not assume approval
+4. **If approved**: Save the plan, update ticket status to "Planned", and report: "Plan approved. Use `/implement_plan` to execute."
+5. **If changes requested**: Return to Step 5 and iterate
+
+**CRITICAL RULE**: The create-plan command ONLY creates plans. It never implements them. Implementation is a separate step via `/implement_plan`. This separation ensures:
+- Plans are reviewed before code is written
+- Users maintain control over what gets implemented
+- Plans can be shared, discussed, and revised without side effects
+
 ## Important Guidelines
 
 1. **Be Skeptical** - question vague requirements
@@ -141,3 +174,57 @@ Continue refining until the user is satisfied.
 4. **Be Practical** - Focus on incremental, testable changes
 5. **Track Progress** - Use TodoWrite
 
+
+## Context Reference
+
+## Code Traceability
+
+Plans must include traceability instructions for implementers:
+
+### Plan Structure
+Every plan should specify:
+1. Which ticket this plan implements
+2. What files will be changed
+3. What `[PREFIX-NNN]` references to add to each file
+4. How to verify the implementation matches the ticket
+
+### Fetching Context
+- **From ticket**: `thoughts/<project>/shared/tickets/<TICKET-ID>.md` — requirements, acceptance criteria
+- **From plan**: `thoughts/<project>/shared/plans/<PLAN-NAME>.md` — implementation phases
+- **From MCP**: `tickets_get(ticket_id="<TICKET-ID>")` — live ticket data
+
+### Traceability in Plans
+Plans should include a section like:
+```markdown
+## Code Traceability
+- File: `src/auth.ts` — Add `[PROJ-001] Implement login validation`
+- File: `src/auth.test.ts` — Add `[PROJ-001] Add login validation tests`
+```
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

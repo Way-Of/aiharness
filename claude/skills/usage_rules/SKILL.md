@@ -4,7 +4,7 @@ description: >-
   Manage, sync, and search LLM rules and documentation from Elixir dependencies
   using the `ash-project/usage_rules` library. Use when working on an Elixir/Mix
   project to provide context-aware package guidelines for the agent.
-allowed-tools: Read, Edit, Write, Bash
+allowed-tools: Read Edit Write Bash
 ---
 
 # Elixir Usage Rules Integration
@@ -97,3 +97,9 @@ Or for a specific function:
 ```bash
 mix usage_rules.docs Ash.Changeset.change/2
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

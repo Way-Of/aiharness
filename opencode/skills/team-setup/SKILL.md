@@ -1,7 +1,7 @@
 ---
 name: team-setup
 description: "Initialize and manage team configuration: developers, roles, projects, and ticket assignments"
-allowed-tools: read, write, grep, glob, bash
+allowed-tools: read,write,grep,glob,bash
 ---
 
 # Team Setup skill
@@ -60,3 +60,9 @@ thoughts/
 │   │   ├── plans/
 │   │   └── research/
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

@@ -48,12 +48,36 @@ Every ticket has a `domain` field. When loading ticket context:
 ## Rules
 
 - All code changes **must** be associated with an existing ticket.
-- Tickets follow naming convention in `thoughts/shared/templates/ticket-template.md`.
+- Tickets follow naming convention in `thoughts/global/templates/ticket-template.md`.
 - Never work on a deprecated ticket without user confirmation.
 - The `ticket_manager` skill handles full lifecycle. This skill ensures process adherence.
 
-## CTO Dashboard UI Integration
+## WayOfTeams UI Integration
 
 - **Status Dropdown**: Both list and detail views have status Select
 - **Available Statuses**: Backlog, In Progress, In Review, Done, Blocked, Deprecated
 - **Source of Truth**: UI status is authoritative; agents sync to it
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

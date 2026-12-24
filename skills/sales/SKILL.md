@@ -1,3 +1,9 @@
+---
+name: sales
+description: Store, retrieve, and apply sales knowledge across projects. Integrates with investor-ready-doc-gen for market data, competitive analysis, and revenue projections.
+allowed-tools: read, write, grep, glob, bash
+---
+
 # Sales Knowledge & Playbooks
 
 Store, retrieve, and apply sales knowledge across projects. Integrates with investor-ready-doc-gen for market data, competitive analysis, and revenue projections.
@@ -145,3 +151,9 @@ deprecated: false
 - Categories are auto-created on first entry
 - Search works across title, tags, and content body
 - Sales data feeds into investor-ready-doc-gen automatically
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

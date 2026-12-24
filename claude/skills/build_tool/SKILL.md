@@ -1,7 +1,7 @@
 ---
 name: build_tool
 description: Universal builder — generates ANY component type (skills, agents, extensions, commands, configs, keybindings, themes, prompts, TUI) for ANY of 7 AI coding tools. Knows ALL per-tool formats, casing rules, naming conventions, and frontmatter specs. Fetches latest online docs before generating.
-allowed-tools: Read, Write, Bash, Edit, Grep, Glob, Webfetch, Websearch, Question
+allowed-tools: Read Write Bash Edit Grep Glob Webfetch Websearch Question
 ---
 
 # Build Tool — Universal Component Generator
@@ -157,3 +157,9 @@ Online docs (always fetch at generation time):
 - Pi: https://pi.dev/
 - Antigravity: https://antigravity.google/docs/cli-overview
 - Codex: https://developers.openai.com/codex/cli
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

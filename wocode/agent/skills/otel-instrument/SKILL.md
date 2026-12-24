@@ -1,8 +1,8 @@
 ---
-name: otel_instrument
+name: otel-instrument
 description: OpenTelemetry orchestrator — auto-activates on observability, telemetry, tracing, metrics, logging, OTel SDK, Collector, semantic conventions, or OTTL requests. Routes to the correct sub-skill.
 
-allowed-tools: read, bash, grep, glob
+allowed-tools: read,bash,grep,glob
 ---
 
 # OpenTelemetry Orchestrator
@@ -58,3 +58,9 @@ Some tasks span skills. Execute in this order:
 | `otel_collector` | Collector YAML, deployment manifests | Receivers, processors, exporters, pipelines, sampling, RED metrics |
 | `otel_semantic_conventions` | Attribute standards | Placement rules, naming, migration, registry namespaces |
 | `otel_ottl` | OTTL expressions | Syntax, contexts, redaction, normalization, function reference |
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

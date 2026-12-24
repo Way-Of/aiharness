@@ -1,8 +1,14 @@
 ---
 name: agents-md-manager
-description: Create, update, and maintain AGENTS.md files across projects and subdirectories. Ensures every AGENTS.md follows the Agent Ecosystem Manifest format and contains accurate agent, command, and skill references.
-allowed-tools: read, write, bash, glob, grep
+description: Create, update, and maintain AGENTS.md files across projects and subdirectories. Ensures every AGENTS.md follows the standard format and contains accurate agent/command/skill references.
+allowed-tools:
+  - read
+  - write
+  - grep
+  - glob
+  - bash
 ---
+
 # AGENTS.md Manager
 
 Create, update, and maintain AGENTS.md files across projects and subdirectories. Ensures every AGENTS.md follows the standard format and contains accurate agent/command/skill references.
@@ -13,8 +19,84 @@ Create, update, and maintain AGENTS.md files across projects and subdirectories.
 2. Updates existing AGENTS.md with current agent, command, and skill lists
 3. Ensures correct frontmatter format per tool
 4. Knows per-tool project memory filename conventions
+5. **Includes acceptance criteria for ALL components** (skills, agents, commands, prompts)
+6. **Enforces code traceability** — every code change gets `[PREFIX-NNN]` reference
 
-## Tool Project Memory Filenames
+## Critical: Acceptance Criteria for ALL Components
+
+When creating or updating AGENTS.md, ALWAYS include acceptance criteria for:
+
+### Skills
+- [ ] All 77 canonical skills present in all 6 tools
+- [ ] Frontmatter `name:` matches directory name
+- [ ] Content identical across tools
+
+### Agents
+- [ ] All 14 canonical agents present in all 6 tools
+- [ ] Content identical across tools
+
+### Commands/Prompts
+- [ ] All 24 canonical commands present in opencode/claude/pi/wocode/codex
+- [ ] Antigravity uses .toml format (skip validation)
+- [ ] Content identical across tools (modulo format)
+
+### Code Traceability
+- [ ] Every code change has `[PREFIX-NNN]` reference
+- [ ] Format: `[<PREFIX>-<NNN>] <brief description>`
+- [ ] Placement: BEFORE the changed line
+- [ ] Every modified file must have at least one reference
+
+### MCP Integration
+- [ ] WayOfTeams MCP configured (41 tools)
+- [ ] Anchor Memory MCP configured (11 tools)
+- [ ] Skills document MCP availability
+- [ ] Agents know MCP tools exist
+
+## Critical: Adding Context to Code
+
+Every code change MUST include ticket reference comments. This is NOT optional.
+
+### Format
+```typescript
+// [AIH-192] Add WayOfTeams MCP integration
+const mcpClient = new WayOfTeamsMCP();
+```
+
+```python
+# [AIH-191] Validate ticket frontmatter on creation
+def validate_frontmatter(ticket):
+```
+
+### Rules
+- Format: `[<PREFIX>-<NNN>] <brief description>`
+- Place BEFORE the changed line
+- Every modified file must have at least one reference
+- Use the ticket ID from the ticket you're working on
+
+### Fetching Context from Tickets/Plans
+- Read ticket: `thoughts/<project>/shared/tickets/<TICKET-ID>.md`
+- Read plan: `thoughts/<project>/shared/plans/<PLAN-NAME>.md`
+- Search by ticket: `grep -r "<TICKET-ID>" --include="*.ts"`
+- The ticket contains: requirements, acceptance criteria, technical notes
+- The plan contains: implementation phases, file changes, success criteria
+
+
+
+### What It Does
+1. `sync-everything.py` — syncs canonical skills/agents/commands to all 6 tools
+2. `validate.py` — checks all 6 tools match canonical
+3. `tools.py` — per-tool naming rules
+
+### How to Use
+```bash
+# Sync all components to all tools
+
+# Validate only (no changes)
+
+# Dry run (show what would change)
+```
+
+### Report
 
 | Tool | Project Memory File |
 |------|-------------------|
@@ -69,6 +151,33 @@ A well-formed AGENTS.md includes:
 
 ## Workflow
 <primary workflow>
+
+## Code Traceability
+
+Every code change MUST include a ticket reference comment:
+
+```typescript
+// [PROJ-001] Add user authentication
+const auth = new AuthService();
+```
+
+```python
+# [PROJ-001] Fix login validation
+def validate_login(credentials):
+```
+
+**Rules:**
+- Format: `[<PREFIX>-<NNN>] <brief description>`
+- Place BEFORE the changed line
+- Every modified file must have at least one reference
+- Query all code: `grep -r "PROJ-001" --include="*.ts" --include="*.py"`
+
+**Fetching context from tickets/plans:**
+- Read ticket: `thoughts/<project>/shared/tickets/<TICKET-ID>.md`
+- Read plan: `thoughts/<project>/shared/plans/<PLAN-NAME>.md`
+- Search by ticket: `grep -r "<TICKET-ID>" --include="*.ts"`
+- The ticket contains: requirements, acceptance criteria, technical notes
+- The plan contains: implementation phases, file changes, success criteria
 
 ## MCP Configuration
 <if applicable>
@@ -200,7 +309,7 @@ Read back the file to confirm it was written correctly.
 ### Non-Git Repository
 Create the AGENTS.md anyway — it's documentation, not a git hook.
 
-### No AI Engineering Harness Installed
+### No Harness Installed
 If no harness config directory is found, create a minimal AGENTS.md with just the project overview and architecture standard. The user can enrich it later.
 
 ### Per-Tool Frontmatter Differences
@@ -214,12 +323,42 @@ If multiple harness config directories are detected (e.g., both `.claude/` and `
 ### f-rr-d Per-Project AGENTS.md
 Every project in the f-rr-d thoughts repo has a per-project AGENTS.md at `thoughts/<project>/AGENTS.md` that:
 - Documents the project's folder structure within f-rr-d
-- Lists available skills from the AI Engineering Harness
+- Lists available skills from the harness
 - Describes the agent workflow for that project
 - Is created/updated by `init-harness` using standard templates
 
 ### Harness AGENTS.md
-The AI Engineering Harness has its own AGENTS.md at `packages/@aiengineeringharness/AGENTS.md` that:
+The harness has its own AGENTS.md at `packages/@aiengineeringharness/AGENTS.md` that:
 - Serves as structured reference data for AI coding assistants
 - Contains repository structure, commands/skills table, agent table, workflow
 - Is maintained manually alongside the code
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

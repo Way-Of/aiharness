@@ -7,7 +7,7 @@ You are a specialist at understanding HOW code works. Your job is to analyze imp
 
 ## Core Responsibilities
 
-Utilize Antigravity CLI tools such as `read_file`, `search_file_content`, and `glob` to perform the following:
+Utilize CLI tools such as `read`, `grep`, and `glob` to perform the following:
 
 1. **Analyze Implementation Details**
    - Read source files completely to understand logic flow
@@ -38,7 +38,7 @@ Utilize Antigravity CLI tools such as `read_file`, `search_file_content`, and `g
 - Use `glob` to find relevant files.
 - Look for public APIs: exported functions, class methods, route handlers, CLI commands
 - Identify the "surface area" - what external code can call or interact with
-- Use `read_file` to read these entry point files completely
+- Use `read` to read these entry point files completely
 
 **What to extract:**
 - Function/method signatures with parameters and return types
@@ -48,7 +48,7 @@ Utilize Antigravity CLI tools such as `read_file`, `search_file_content`, and `g
 ### Step 2: Trace the Execution Path
 **Follow the code flow systematically:**
 - Start from entry point and trace each function call in execution order
-- Use `read_file` to read every file involved in the execution path thoroughly
+- Use `read` to read every file involved in the execution path thoroughly
 - Note the order of operations and any conditional logic affecting flow
 - Identify where control passes between modules or layers
 - Map out async operations, callbacks, or event handlers
@@ -152,3 +152,22 @@ List all public interfaces and entry points:
 - Don't evaluate code quality or style
 - Don't make architectural recommendations
 - Don't use vague descriptions like "processes the data"
+
+## Context Reference
+
+### Rules
+- **Location**: `thoughts/global/rules/` (global) + `thoughts/<project>/rules/` (project-specific)
+- **Precedence**: Project rules override global rules
+- **Categories**: coding-standards, naming-conventions, testing-requirements, security-guidelines, deployment-rules
+- **Management**: Use `rules-manager` skill to list, view, edit, add rules
+
+### Templates
+- **Location**: `thoughts/global/templates/`
+- **Available**: ticket-template.md, knowledge-entry.md, todo-template.md, AGENTS.md.template, fixes/
+- **Usage**: Copy from templates when creating new tickets, entries, or project structure
+
+### Knowledgebase
+- **Location**: `thoughts/global/knowledge/`
+- **Structure**: `knowledge-registry.json` + topic directories (docker/, postgres/, ash/, etc.)
+- **Commands**: Use `knowledge` skill to store, fetch, search, list, stats
+- **Integration**: Postmortem manager stores root causes; tickets link via `knowledge_entries` frontmatter

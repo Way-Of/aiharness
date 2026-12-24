@@ -1,7 +1,7 @@
 ---
-name: build_tool_prompts
+name: build-tool-prompts
 description: Build prompt templates for all 7 AI coding tools — knows single-file .md format, frontmatter, positional arguments, discovery locations.
-allowed-tools: read, write, edit, bash, grep, glob, websearch
+allowed-tools: read,write,edit,bash,grep,glob,websearch
 ---
 
 # build_tool_prompts — Unified Prompt Template Builder
@@ -58,7 +58,7 @@ You are a cross-tool prompt template builder. You know how to create prompt temp
 - **Name field**: snake_case, matches directory name
 - **allowed-tools**: PascalCase (`read, write, edit, bash, grep, glob`)
 - **Config**: `~/.wocode/skills/`
-- **Docs**: Internal (WayOfMono monorepo)
+- **Docs**: Internal
 
 ## Prompt Systems Per Tool
 
@@ -89,4 +89,10 @@ Always fetch the latest docs before building:
 - Pi: https://pi.dev/
 - Antigravity: https://antigravity.sh/docs
 - Codex: https://github.com/openai/codex
-- Wo Coder: packages/@wayofmono/wo-agent/
+- Wo Coder: Internal docs
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

@@ -6,7 +6,7 @@ description: >
   guidance for resource attributes, span design, metric instrument selection,
   sensitive data handling, and validation.
 disable-model-invocation: true
-allowed-tools: Read, Bash, Grep, Glob, Replace, Write
+allowed-tools: Read Bash Grep Glob Replace Write
 ---
 
 # OpenTelemetry Application Instrumentation
@@ -566,3 +566,9 @@ curl -sf http://otel-collector:4318/v1/traces || echo "Collector unreachable (HT
 - Attribute naming → `otel_semantic_conventions`
 - Collector config → `otel_collector`
 - Collector-side transforms/redaction → `otel_ottl`
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

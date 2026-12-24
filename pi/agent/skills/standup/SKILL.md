@@ -1,8 +1,14 @@
 ---
 name: standup
-description: Generate daily end-of-day standup entries and save them to the shared f-rr-d thoughts repository at thoughts/global/standup/<dev>/<YYYY-MM-DD>.md. Detects developer identity, prompts for work details, blockers, and metrics, then commits and pushes the entry to f-rr-d.
-allowed-tools: read, write, bash, glob, grep
+description: Generate a daily end-of-day standup entry and save it to the shared thoughts repository.
+allowed-tools:
+  - read
+  - write
+  - grep
+  - glob
+  - bash
 ---
+
 # Daily Standup
 
 Generate a daily end-of-day standup entry and save it to the shared f-rr-d thoughts repository.
@@ -21,9 +27,7 @@ Generate a daily end-of-day standup entry and save it to the shared f-rr-d thoug
 Determine the developer's username in order of priority:
 1. Check `git config user.name` in the project repo
 2. Check `$USER` environment variable
-3. If neither resolves to a known developer, prompt: "What is your developer username (e.g., zerwiz, craig, andre, tomas, michael)?"
-
-Known developer usernames: zerwiz, craig, andre, tomas, michael
+3. If neither resolves to a known developer, prompt: "What is your developer username?"
 
 ### Step 2: Prompt for Standup Details
 
@@ -32,7 +36,7 @@ Ask the developer for each of the following. Default answers are in brackets —
 #### What did you work on today?
 
 For each ticket or task:
-- Ticket ID (e.g., WOMONO-XXX) or "—" if no ticket
+- Ticket ID or "—" if no ticket
 - Brief description
 - Status change (e.g., "Backlog → In Progress" or "—")
 - Effort in hours (e.g., "3h")
@@ -148,3 +152,33 @@ If push fails due to authentication, guide the user:
 ### Unknown Developer
 
 If the detected developer username doesn't match any known developer, still create the standup file — the name will be added to the team later. Print a warning: "Unknown developer '<name>'. If this is you, ask to be added to thoughts/global/team.md."
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

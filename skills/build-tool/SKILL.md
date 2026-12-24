@@ -157,3 +157,9 @@ Online docs (always fetch at generation time):
 - Pi: https://pi.dev/
 - Antigravity: https://antigravity.google/docs/cli-overview
 - Codex: https://developers.openai.com/codex/cli
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

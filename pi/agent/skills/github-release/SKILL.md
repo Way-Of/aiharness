@@ -1,7 +1,13 @@
 ---
 name: github-release
 description: "Create GitHub releases with changelog generation, version tagging, and automated publishing."
-allowed-tools: read, write, edit, bash, git, gh
+allowed-tools:
+  - read
+  - write
+  - edit
+  - bash
+  - git
+  - gh
 ---
 
 # GitHub Release Skill
@@ -99,4 +105,9 @@ Parameters:
 - Uses conventional commits for version determination
 - Links release to tickets via PR references
 - Updates ticket statuses to "Done" for included tickets
-- Posts release notes to CTO Dashboard news
+- Posts release notes to WayOfTeams news
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

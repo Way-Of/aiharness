@@ -1,7 +1,7 @@
 ---
 name: improve_codebase_architecture
 description: Explore a codebase to find architectural friction, propose deep-module refactors as RFC issues. Use when the user wants to improve architecture, find refactoring opportunities, deepen shallow modules, or make a codebase more AI-navigable and testable.
-allowed-tools: Read, Bash, Glob, Write
+allowed-tools: Read Bash Glob Write
 ---
 
 # Improve Codebase Architecture
@@ -75,3 +75,9 @@ After comparing, give your own recommendation: which design you think is stronge
 ### 7. Write issue file
 
 Write the refactor RFC as a local markdown file in `issues/` using the template in [REFERENCE.md](REFERENCE.md). Do NOT ask the user to review before writing — just Write it and share the path.
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

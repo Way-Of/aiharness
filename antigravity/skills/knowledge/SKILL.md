@@ -1,3 +1,9 @@
+---
+name: knowledge
+description: Store, fetch, search, and manage learned knowledge in a structured, growing database.
+allowed-tools: read,write,grep,glob
+---
+
 # Knowledge Database
 
 Store, fetch, search, and manage learned knowledge in a structured, growing database.
@@ -167,3 +173,33 @@ New topics are auto-created on first entry.
 - **Sales Knowledge**: Provides market data, competitive intel, and customer research for investor-ready-doc-gen
 - **Feature Testing Framework**: Template for testing features with knowledge capture built in
 - **Ticket System**: Links knowledge entries to tickets via `knowledge_entries` frontmatter field
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

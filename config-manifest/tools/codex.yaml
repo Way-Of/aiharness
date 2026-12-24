@@ -34,99 +34,146 @@ components:
       dest: agents/scout.md
     - src: codex/agents/netlify_troubleshooter.md
       dest: agents/netlify_troubleshooter.md
-  skill/auto-ticket-creator:
-    description: Auto Ticket Creator skill
-    files:
-    - src: codex/skills/auto_ticket_creator/SKILL.md
-      dest: skills/auto-ticket-creator/SKILL.md
-  skill/backlog-groomer:
-    description: Backlog Groomer skill
-    files:
-    - src: codex/skills/backlog_groomer/SKILL.md
-      dest: skills/backlog-groomer/SKILL.md
-  skill/create-plan:
-    description: Create Plan skill
-    files:
-    - src: codex/skills/create_plan/SKILL.md
-      dest: skills/create-plan/SKILL.md
-  skill/document-generation:
-    description: Document Generation skill
-    files:
-    - src: codex/skills/document_generation/SKILL.md
-      dest: skills/document-generation/SKILL.md
-  skill/git-commit-helper:
-    description: Git Commit Helper skill
-    files:
-    - src: codex/skills/git_commit_helper/SKILL.md
-      dest: skills/git-commit-helper/SKILL.md
-  skill/help-command:
-    description: Help Command skill
-    files:
-    - src: codex/skills/help_command/SKILL.md
-      dest: skills/help-command/SKILL.md
-  skill/implement-plan:
-    description: Implement Plan skill
-    files:
-    - src: codex/skills/implement_plan/SKILL.md
-      dest: skills/implement-plan/SKILL.md
-  skill/improve-codebase-architecture:
-    description: Improve Codebase Architecture skill
-    files:
-    - src: codex/skills/improve_codebase_architecture/SKILL.md
-      dest: skills/improve-codebase-architecture/SKILL.md
-  skill/init-harness:
-    description: Init Harness skill
-    files:
-    - src: codex/skills/init_harness/SKILL.md
-      dest: skills/init-harness/SKILL.md
-  skill/pr-description-generator:
-    description: Pr Description Generator skill
-    files:
-    - src: codex/skills/pr_description_generator/SKILL.md
-      dest: skills/pr-description-generator/SKILL.md
-  skill/prd-to-issues:
-    description: Prd To Issues skill
-    files:
-    - src: codex/skills/prd_to_issues/SKILL.md
-      dest: skills/prd-to-issues/SKILL.md
-  skill/research-codebase:
-    description: Research Codebase skill
-    files:
-    - src: codex/skills/research_codebase/SKILL.md
-      dest: skills/research-codebase/SKILL.md
   skill/tdd:
     description: Tdd skill
     files:
     - src: codex/skills/tdd/SKILL.md
       dest: skills/tdd/SKILL.md
-  skill/ticket-manager:
+  skill/commit:
+    description: Create structured git commits
+    files:
+    - src: codex/skills/commit/skill.yaml
+      dest: skills/commit/skill.yaml
+    - src: codex/skills/commit/prompt.md
+      dest: skills/commit/prompt.md
+  skill/debug:
+    description: Debug issues during manual testing or implementation
+    files:
+    - src: codex/skills/debug/SKILL.md
+      dest: skills/debug/SKILL.md
+  skill/knowledge:
+    description: knowledge skill
+    files:
+    - src: codex/skills/knowledge/SKILL.md
+      dest: skills/knowledge/SKILL.md
+  skill/standup:
+    description: standup skill
+    files:
+    - src: codex/skills/standup/SKILL.md
+      dest: skills/standup/SKILL.md
+  command/standup:
+    description: Generate daily standup entries
+    files:
+    - src: codex/commands/standup.md
+      dest: commands/standup.md
+  skill/sales:
+    description: Sales knowledge, playbooks, and competitive intelligence
+    files:
+    - src: codex/skills/sales/SKILL.md
+      dest: skills/sales/SKILL.md
+  skill/rules_manager:
+    description: Rules Manager skill
+    files:
+    - src: codex/skills/rules_manager/SKILL.md
+      dest: skills/rules_manager/SKILL.md
+  command/rules:
+    description: Rules management command
+    files:
+    - src: codex/commands/rules.md
+      dest: commands/rules.md
+  skill/alliner_compliance_check:
+    description: Deep compliance validation for existing f-rr-d projects
+    files:
+    - src: codex/skills/alliner_compliance_check/SKILL.md
+      dest: skills/alliner_compliance_check/SKILL.md
+  skill/auto_ticket_creator:
+    description: Auto Ticket Creator skill
+    files:
+    - src: codex/skills/auto_ticket_creator/SKILL.md
+      dest: skills/auto-ticket-creator/SKILL.md
+  skill/backlog_groomer:
+    description: Backlog Groomer skill
+    files:
+    - src: codex/skills/backlog_groomer/SKILL.md
+      dest: skills/backlog-groomer/SKILL.md
+  skill/create_plan:
+    description: Create Plan skill
+    files:
+    - src: codex/skills/create_plan/SKILL.md
+      dest: skills/create-plan/SKILL.md
+  skill/document_generation:
+    description: Document Generation skill
+    files:
+    - src: codex/skills/document_generation/SKILL.md
+      dest: skills/document-generation/SKILL.md
+  skill/git_commit_helper:
+    description: Git Commit Helper skill
+    files:
+    - src: codex/skills/git_commit_helper/SKILL.md
+      dest: skills/git-commit-helper/SKILL.md
+  skill/help_command:
+    description: Help Command skill
+    files:
+    - src: codex/skills/help_command/SKILL.md
+      dest: skills/help-command/SKILL.md
+  skill/implement_plan:
+    description: Implement Plan skill
+    files:
+    - src: codex/skills/implement_plan/SKILL.md
+      dest: skills/implement-plan/SKILL.md
+  skill/improve_codebase_architecture:
+    description: Improve Codebase Architecture skill
+    files:
+    - src: codex/skills/improve_codebase_architecture/SKILL.md
+      dest: skills/improve-codebase-architecture/SKILL.md
+  skill/init_harness:
+    description: Init Harness skill
+    files:
+    - src: codex/skills/init_harness/SKILL.md
+      dest: skills/init-harness/SKILL.md
+  skill/pr_description_generator:
+    description: Pr Description Generator skill
+    files:
+    - src: codex/skills/pr_description_generator/SKILL.md
+      dest: skills/pr-description-generator/SKILL.md
+  skill/prd_to_issues:
+    description: Prd To Issues skill
+    files:
+    - src: codex/skills/prd_to_issues/SKILL.md
+      dest: skills/prd-to-issues/SKILL.md
+  skill/research_codebase:
+    description: Research Codebase skill
+    files:
+    - src: codex/skills/research_codebase/SKILL.md
+      dest: skills/research-codebase/SKILL.md
+  skill/ticket_manager:
     description: Ticket Manager skill
     files:
     - src: codex/skills/ticket_manager/SKILL.md
       dest: skills/ticket-manager/SKILL.md
     - src: codex/skills/ticket_manager/assets/audit-tickets.js
       dest: skills/ticket-manager/assets/audit-tickets.js
-  skill/usage-rules:
+  skill/usage_rules:
     description: Usage Rules skill
     files:
     - src: codex/skills/usage_rules/SKILL.md
       dest: skills/usage-rules/SKILL.md
-  skill/validate-plan:
+  skill/validate_plan:
     description: Validate Plan skill
     files:
     - src: codex/skills/validate_plan/SKILL.md
       dest: skills/validate-plan/SKILL.md
-  skill/write-a-prd:
+  skill/write_a_prd:
     description: Write A Prd skill
     files:
     - src: codex/skills/write_a_prd/SKILL.md
       dest: skills/write-a-prd/SKILL.md
-  skill/build-tool:
+  skill/build_tool:
     description: Universal component builder for all 7 AI coding tools
     files:
     - src: codex/skills/build_tool/SKILL.md
       dest: skills/build-tool/SKILL.md
-  skill/build-tool-skill:
+  skill/build_tool_skill:
     description: Unified skill builder, validator, adapter, and lifecycle manager
       for all 7 tools
     files:
@@ -148,65 +195,65 @@ components:
       dest: skills/build-tool-skill/assets/compliance-check.py
     - src: codex/skills/build_tool_skill/assets/adapter-generate.py
       dest: skills/build-tool-skill/assets/adapter-generate.py
-  skill/build-tool-agent:
+  skill/build_tool_agent:
     description: Unified agent builder for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_agent/SKILL.md
       dest: skills/build-tool-agent/SKILL.md
-  skill/build-tool-extension:
+  skill/build_tool_extension:
     description: Unified extension/plugin builder for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_extension/SKILL.md
       dest: skills/build-tool-extension/SKILL.md
-  skill/build-tool-tui:
+  skill/build_tool_tui:
     description: Unified TUI component builder for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_tui/SKILL.md
       dest: skills/build-tool-tui/SKILL.md
-  skill/build-tool-cli:
+  skill/build_tool_cli:
     description: Unified CLI reference for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_cli/SKILL.md
       dest: skills/build-tool-cli/SKILL.md
-  skill/build-tool-themes:
+  skill/build_tool_themes:
     description: Unified theme builder for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_themes/SKILL.md
       dest: skills/build-tool-themes/SKILL.md
-  skill/build-tool-prompts:
+  skill/build_tool_prompts:
     description: Unified prompt template builder for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_prompts/SKILL.md
       dest: skills/build-tool-prompts/SKILL.md
-  skill/build-tool-keybindings:
+  skill/build_tool_keybindings:
     description: Unified keybinding reference for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_keybindings/SKILL.md
       dest: skills/build-tool-keybindings/SKILL.md
-  skill/build-tool-config:
+  skill/build_tool_config:
     description: Unified configuration reference for all 7 tools — deployed to Codex
     files:
     - src: codex/skills/build_tool_config/SKILL.md
       dest: skills/build-tool-config/SKILL.md
-  skill/build-auto-ticket-creator:
+  skill/build_auto_ticket_creator:
     description: Monitor codebase, dependencies, and external sources to auto-create
       tickets for agent updates, skill updates, dep updates, security advisories
     files:
     - src: codex/skills/build_auto_ticket_creator/SKILL.md
       dest: skills/build-auto-ticket-creator/SKILL.md
-  skill/build-backlog-groomer:
+  skill/build_backlog_groomer:
     description: Product & Ticket Manager. Helps transform ideas/plans into structured
       tickets in thoughts/shared/tickets/ and maintains the project backlog.
     files:
     - src: codex/skills/build_backlog_groomer/SKILL.md
       dest: skills/build-backlog-groomer/SKILL.md
-  skill/self-documentation:
+  skill/self_documentation:
     description: Enables Wo to answer How do I...? and What's the command for...?
       questions by searching its own commands, skills, and documentation locally
     files:
     - src: codex/skills/self_documentation/SKILL.md
       dest: skills/self-documentation/SKILL.md
-  skill/ticket-executor:
+  skill/ticket_executor:
     description: Execute approved plans in phases, validating telemetry and committing
       changes after each phase completes successfully
     files:
@@ -214,62 +261,62 @@ components:
       dest: skills/ticket-executor/SKILL.md
     - src: codex/skills/ticket_executor/assets/audit-tickets.js
       dest: skills/ticket-executor/assets/audit-tickets.js
-  skill/validate-podman:
+  skill/validate_podman:
     description: Validate Podman/Quadlet configurations on Fedora
     files:
     - src: codex/skills/validate_podman/SKILL.md
       dest: skills/validate-podman/SKILL.md
-  skill/github-branch:
+  skill/github_branch:
     description: Create and manage GitHub feature branches from tickets with proper
       naming and protection
     files:
     - src: codex/skills/github_branch/SKILL.md
       dest: skills/github-branch/SKILL.md
-  skill/github-pr:
+  skill/github_pr:
     description: Create, manage, and review GitHub Pull Requests with ticket linking
       and template support
     files:
     - src: codex/skills/github_pr/SKILL.md
       dest: skills/github-pr/SKILL.md
-  skill/github-review:
+  skill/github_review:
     description: Review GitHub Pull Requests with structured feedback and CTO Dashboard
       integration
     files:
     - src: codex/skills/github_review/SKILL.md
       dest: skills/github-review/SKILL.md
-  skill/github-sync:
+  skill/github_sync:
     description: Sync feature branches with base branch, resolve conflicts, manage
       branch lifecycle
     files:
     - src: codex/skills/github_sync/SKILL.md
       dest: skills/github-sync/SKILL.md
-  skill/github-release:
+  skill/github_release:
     description: Create GitHub releases with changelog generation, version tagging,
       and automated publishing
     files:
     - src: codex/skills/github_release/SKILL.md
       dest: skills/github-release/SKILL.md
-  skill/github-issue:
+  skill/github_issue:
     description: Create, manage, and link GitHub Issues with tickets, bi-directional
       sync
     files:
     - src: codex/skills/github_issue/SKILL.md
       dest: skills/github-issue/SKILL.md
-  skill/runbook-manager:
+  skill/runbook_manager:
     description: Generate, update, and maintain production runbooks per project
     files:
     - src: codex/skills/runbook_manager/SKILL.md
       dest: skills/runbook-manager/SKILL.md
     - src: codex/skills/runbook_manager/assets/runbook-template.md
       dest: skills/runbook-manager/assets/runbook-template.md
-  skill/postmortem-manager:
+  skill/postmortem_manager:
     description: Generate incident postmortems with interactive flow and git metrics
     files:
     - src: codex/skills/postmortem_manager/SKILL.md
       dest: skills/postmortem-manager/SKILL.md
     - src: codex/skills/postmortem_manager/assets/postmortem-template.md
       dest: skills/postmortem-manager/assets/postmortem-template.md
-  skill/session-export:
+  skill/session_export:
     description: Capture working session as structured session history with git metrics
       and context
     files:
@@ -277,28 +324,21 @@ components:
       dest: skills/session-export/SKILL.md
     - src: codex/skills/session_export/assets/session-template.md
       dest: skills/session-export/assets/session-template.md
-  skill/fixes-create:
+  skill/fixes_create:
     description: Create fix note entry skill
     files:
     - src: codex/skills/fixes_create/skill.yaml
       dest: skills/fixes-create/skill.yaml
     - src: codex/skills/fixes_create/prompt.md
       dest: skills/fixes-create/prompt.md
-  skill/fixes-bump:
+  skill/fixes_bump:
     description: Bump version across project files skill
     files:
     - src: codex/skills/fixes_bump/skill.yaml
       dest: skills/fixes-bump/skill.yaml
     - src: codex/skills/fixes_bump/prompt.md
       dest: skills/fixes-bump/prompt.md
-  skill/commit:
-    description: Create structured git commits
-    files:
-    - src: codex/skills/commit/skill.yaml
-      dest: skills/commit/skill.yaml
-    - src: codex/skills/commit/prompt.md
-      dest: skills/commit/prompt.md
-  skill/fixes-manager:
+  skill/fixes_manager:
     description: Cross-project fix/release notes and version manager. Creates, updates,
       bumps, validates, and syncs fix notes for WOMONO, WOW, OPT.
     files:
@@ -326,53 +366,314 @@ components:
       dest: skills/fixes-manager/assets/opticat/components.json
     - src: codex/skills/fixes_manager/assets/opticat/fix-note-template.md
       dest: skills/fixes-manager/assets/opticat/fix-note-template.md
-  skill/debug:
-    description: Debug issues during manual testing or implementation
-    files:
-    - src: codex/skills/debug/SKILL.md
-      dest: skills/debug/SKILL.md
-  skill/agents-md-manager:
+  skill/agents_md_manager:
     description: agents-md-manager skill
     files:
     - src: codex/skills/agents_md_manager/SKILL.md
       dest: skills/agents-md-manager/SKILL.md
-  skill/knowledge:
-    description: knowledge skill
-    files:
-    - src: codex/skills/knowledge/SKILL.md
-      dest: skills/knowledge/SKILL.md
-  skill/standup:
-    description: standup skill
-    files:
-    - src: codex/skills/standup/SKILL.md
-      dest: skills/standup/SKILL.md
-  command/create-plan:
+  command/create_plan:
     description: create-plan command
     files:
     - src: codex/commands/create-plan.md
       dest: commands/create-plan.md
-  command/implement-plan:
+  command/implement_plan:
     description: implement-plan command
     files:
     - src: codex/commands/implement-plan.md
       dest: commands/implement-plan.md
-  command/ticket-create:
+  command/ticket_create:
     description: ticket-create command
     files:
     - src: codex/commands/ticket-create.md
       dest: commands/ticket-create.md
-  command/validate-plan:
+  command/validate_plan:
     description: validate-plan command
     files:
     - src: codex/commands/validate-plan.md
       dest: commands/validate-plan.md
-  command/standup:
-    description: Generate daily standup entries
+  command/fixes_bump:
+    description: Bump version across project files
     files:
-    - src: codex/commands/standup.md
-      dest: commands/standup.md
-  skill/sales:
-    description: Sales knowledge, playbooks, and competitive intelligence
+    - src: codex/commands/fixes-bump.md
+      dest: commands/fixes-bump.md
+  command/fixes_create:
+    description: Create fix note entry
     files:
-    - src: codex/skills/sales/SKILL.md
-      dest: skills/sales/SKILL.md
+    - src: codex/commands/fixes-create.md
+      dest: commands/fixes-create.md
+  skill/ticket_organization:
+    description: Proactively organize tickets across all namespaces — auto-audit,
+      archive management, naming enforcement, orphan detection, cross-project consistency,
+      TODO.md regeneration
+    files:
+    - src: codex/skills/ticket_organization/SKILL.md
+      dest: skills/ticket_organization/SKILL.md
+
+
+  skill/investor_ready_doc_gen:
+    description: Generate investor-ready documentation for any project
+    files:
+    - src: codex/skills/investor_ready_doc_gen/SKILL.md
+      dest: skills/investor_ready_doc_gen/SKILL.md
+    - src: codex/skills/investor_ready_doc_gen/prompt.md
+      dest: skills/investor_ready_doc_gen/prompt.md
+    - src: codex/skills/investor_ready_doc_gen/assets/examples/opticat_config.yaml
+      dest: skills/investor_ready_doc_gen/assets/examples/opticat_config.yaml
+    - src: codex/skills/investor_ready_doc_gen/assets/examples/wow_config.yaml
+      dest: skills/investor_ready_doc_gen/assets/examples/wow_config.yaml
+    - src: codex/skills/investor_ready_doc_gen/assets/pdf/investor-theme.css
+      dest: skills/investor_ready_doc_gen/assets/pdf/investor-theme.css
+    - src: codex/skills/investor_ready_doc_gen/assets/schema/investor_config.schema.yaml
+      dest: skills/investor_ready_doc_gen/assets/schema/investor_config.schema.yaml
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/changelog.md
+      dest: skills/investor_ready_doc_gen/assets/templates/changelog.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/index.md
+      dest: skills/investor_ready_doc_gen/assets/templates/index.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/todo.md
+      dest: skills/investor_ready_doc_gen/assets/templates/todo.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/company/business_plan.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/business_plan.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/company/company_overview.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/company_overview.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/company/organizational_chart.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/organizational_chart.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/company/team_bios.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/team_bios.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/company/team_values.md
+      dest: skills/investor_ready_doc_gen/assets/templates/company/team_values.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/costs/alignment_summary.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/alignment_summary.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/costs/cloud_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/cloud_costs.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/costs/cost_analysis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/cost_analysis.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/costs/detailed_breakdown.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/detailed_breakdown.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/costs/hardware_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/hardware_costs.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/costs/setup_legal_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/setup_legal_costs.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/costs/team_tooling_costs.md
+      dest: skills/investor_ready_doc_gen/assets/templates/costs/team_tooling_costs.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/executive/executive_summary.md
+      dest: skills/investor_ready_doc_gen/assets/templates/executive/executive_summary.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/executive/investment_thesis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/executive/investment_thesis.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/executive/white_paper.md
+      dest: skills/investor_ready_doc_gen/assets/templates/executive/white_paper.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/financial/README.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/README.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/financial/cap_table.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/cap_table.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/financial/cost_analysis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/cost_analysis.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/financial/historical_financials.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/historical_financials.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/financial/master_financial_model.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/master_financial_model.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/financial/revenue_model.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/revenue_model.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/financial/seed_allocation_plan.md
+      dest: skills/investor_ready_doc_gen/assets/templates/financial/seed_allocation_plan.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/legal/advisor_board_contract.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/advisor_board_contract.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/legal/angel_investor_contract.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/angel_investor_contract.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/legal/intellectual_property.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/intellectual_property.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/legal/shareholder_agreement.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/shareholder_agreement.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/legal/vc_investor_contract.md
+      dest: skills/investor_ready_doc_gen/assets/templates/legal/vc_investor_contract.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/README.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/README.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/competitive_analysis.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/competitive_analysis.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/deep_research.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/deep_research.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/go_to_market_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/go_to_market_strategy.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/market_research.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/market_research.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/partnership_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/partnership_strategy.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/product_roadmap.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/product_roadmap.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/market/research_prompt.md
+      dest: skills/investor_ready_doc_gen/assets/templates/market/research_prompt.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/operations/client_overview.md
+      dest: skills/investor_ready_doc_gen/assets/templates/operations/client_overview.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/operations/kpi_dashboard.md
+      dest: skills/investor_ready_doc_gen/assets/templates/operations/kpi_dashboard.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/operations/venture_studio_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/operations/venture_studio_strategy.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/pitch_deck/master_deck.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/master_deck.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/pitch_deck/one_pager.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/one_pager.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/pitch_deck/pitch_script.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/pitch_script.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/pitch_deck/send_ahead_deck.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/send_ahead_deck.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/pitch_deck/supporting_slides.md
+      dest: skills/investor_ready_doc_gen/assets/templates/pitch_deck/supporting_slides.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/technical/demo_presentation_slides.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_presentation_slides.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/technical/demo_script.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_script.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/technical/demo_use_case_scenarios.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_use_case_scenarios.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/technical/demo_video_links.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/demo_video_links.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/technical/product_functionality.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/product_functionality.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/technical/technical_overview.md
+      dest: skills/investor_ready_doc_gen/assets/templates/technical/technical_overview.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/venture_studio/README.md
+      dest: skills/investor_ready_doc_gen/assets/templates/venture_studio/README.md
+    - src: codex/skills/investor_ready_doc_gen/assets/templates/venture_studio/venture_studio_strategy.md
+      dest: skills/investor_ready_doc_gen/assets/templates/venture_studio/venture_studio_strategy.md
+    - src: codex/skills/investor_ready_doc_gen/assets/verticals/VERTICAL_TEMPLATE.yaml
+      dest: skills/investor_ready_doc_gen/assets/verticals/VERTICAL_TEMPLATE.yaml
+    - src: codex/skills/investor_ready_doc_gen/assets/verticals/construction_software/market_reference.yaml
+      dest: skills/investor_ready_doc_gen/assets/verticals/construction_software/market_reference.yaml
+    - src: codex/skills/investor_ready_doc_gen/assets/verticals/hvac_optimization/market_reference.yaml
+      dest: skills/investor_ready_doc_gen/assets/verticals/hvac_optimization/market_reference.yaml
+
+  skill/wayofteams-mcp:
+    description: Wayofteams Mcp integration via WayOfTeams MCP
+    files:
+    - src: codex/skills/wayofteams_mcp/SKILL.md
+      dest: skills/wayofteams_mcp/SKILL.md
+
+  skill/anchor-memory:
+    description: Anchor Memory integration via WayOfTeams MCP
+    files:
+    - src: codex/skills/anchor_memory/SKILL.md
+      dest: skills/anchor_memory/SKILL.md
+
+  skill/teams:
+    description: WayOfTeams team context integration
+    files:
+    - src: codex/skills/teams/SKILL.md
+      dest: skills/teams/SKILL.md
+
+  skill/build-tool-orchestrate:
+    description: Build Tool Orchestrate
+    files:
+    - src: codex/skills/build_tool_orchestrate/SKILL.md
+      dest: skills/build_tool_orchestrate/SKILL.md
+
+  skill/complete:
+    description: Complete
+    files:
+    - src: codex/skills/complete/SKILL.md
+      dest: skills/complete/SKILL.md
+
+  skill/cto-dashboard:
+    description: Cto Dashboard
+    files:
+    - src: codex/skills/cto_dashboard/SKILL.md
+      dest: skills/cto_dashboard/SKILL.md
+
+  skill/docs-sync-updater:
+    description: Docs Sync Updater
+    files:
+    - src: codex/skills/docs_sync_updater/SKILL.md
+      dest: skills/docs_sync_updater/SKILL.md
+
+  skill/interview:
+    description: Interview
+    files:
+    - src: codex/skills/interview/SKILL.md
+      dest: skills/interview/SKILL.md
+
+  skill/observability-driven-development:
+    description: Observability Driven Development
+    files:
+    - src: codex/skills/observability_driven_development/SKILL.md
+      dest: skills/observability_driven_development/SKILL.md
+
+  skill/otel-collector:
+    description: Otel Collector
+    files:
+    - src: codex/skills/otel_collector/SKILL.md
+      dest: skills/otel_collector/SKILL.md
+
+  skill/otel-instrument:
+    description: Otel Instrument
+    files:
+    - src: codex/skills/otel_instrument/SKILL.md
+      dest: skills/otel_instrument/SKILL.md
+
+  skill/otel-instrumentation:
+    description: Otel Instrumentation
+    files:
+    - src: codex/skills/otel_instrumentation/SKILL.md
+      dest: skills/otel_instrumentation/SKILL.md
+
+  skill/otel-ottl:
+    description: Otel Ottl
+    files:
+    - src: codex/skills/otel_ottl/SKILL.md
+      dest: skills/otel_ottl/SKILL.md
+
+  skill/otel-semantic-conventions:
+    description: Otel Semantic Conventions
+    files:
+    - src: codex/skills/otel_semantic_conventions/SKILL.md
+      dest: skills/otel_semantic_conventions/SKILL.md
+
+  skill/team-setup:
+    description: Team Setup
+    files:
+    - src: codex/skills/team_setup/SKILL.md
+      dest: skills/team_setup/SKILL.md
+
+  skill/ticket-context:
+    description: Ticket Context
+    files:
+    - src: codex/skills/ticket_context/SKILL.md
+      dest: skills/ticket_context/SKILL.md
+
+  skill/ticket-create:
+    description: Ticket Create
+    files:
+    - src: codex/skills/ticket_create/SKILL.md
+      dest: skills/ticket_create/SKILL.md
+
+  skill/validate-telemetry:
+    description: Validate Telemetry
+    files:
+    - src: codex/skills/validate_telemetry/SKILL.md
+      dest: skills/validate_telemetry/SKILL.md
+
+  skill/womono-validate-manifest:
+    description: Womono Validate Manifest
+    files:
+    - src: codex/skills/womono_validate_manifest/SKILL.md
+      dest: skills/womono_validate_manifest/SKILL.md
+
+  skill/work:
+    description: Work
+    files:
+    - src: codex/skills/work/SKILL.md
+      dest: skills/work/SKILL.md
+
+  skill/worktree:
+    description: Worktree
+    files:
+    - src: codex/skills/worktree/SKILL.md
+      dest: skills/worktree/SKILL.md
+
+  skill/validate-implementation:
+    description: Validate Implementation
+    files:
+    - src: codex/skills/validate_implementation/SKILL.md
+      dest: skills/validate_implementation/SKILL.md
+
+  skill/help:
+    description: Unified help system
+    files:
+    - src: codex/skills/help/SKILL.md
+      dest: skills/help/SKILL.md

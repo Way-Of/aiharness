@@ -2,7 +2,7 @@
 name: otel_instrument
 description: OpenTelemetry orchestrator — auto-activates on observability, telemetry, tracing, metrics, logging, OTel SDK, Collector, semantic conventions, or OTTL requests. Routes to the correct sub-skill.
 
-allowed-tools: Read, Bash, Grep, Glob
+allowed-tools: Read Bash Grep Glob
 ---
 
 # OpenTelemetry Orchestrator
@@ -44,7 +44,7 @@ Some tasks span skills. Execute in this order:
 
 | Compound Task | Sequence |
 |---|---|
-| ODD on a new feature | `observability_driven_development` (Write narrative) → `otel_instrumentation` (instrument) → `observability_driven_development` (validate) |
+| ODD on a new feature | `observability_driven_development` (write narrative) → `otel_instrumentation` (instrument) → `observability_driven_development` (validate) |
 | Full observability setup | `otel_instrumentation` → `otel_collector` → `otel_ottl` (if sensitive data) |
 | Instrument + sampling | `otel_instrumentation` → `otel_collector` |
 | Fix naming + add redaction | `otel_semantic_conventions` → `otel_ottl` |
@@ -58,3 +58,9 @@ Some tasks span skills. Execute in this order:
 | `otel_collector` | Collector YAML, deployment manifests | Receivers, processors, exporters, pipelines, sampling, RED metrics |
 | `otel_semantic_conventions` | Attribute standards | Placement rules, naming, migration, registry namespaces |
 | `otel_ottl` | OTTL expressions | Syntax, contexts, redaction, normalization, function reference |
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

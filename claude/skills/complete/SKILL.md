@@ -1,20 +1,39 @@
 ---
 name: complete
 description: "Complete a ticket, submit for review. Delegates to the ticket-manager skill."
-allowed-tools: Read, Bash, Glob, Grep
-disable-model-invocation: true
+allowed-tools: Read Write Bash Grep Glob
 ---
 
 # /complete — Complete a ticket, submit for review
 
-Activates the [ticket-manager](skills/ticket_manager/SKILL.md) skill to perform this operation.
+Activates the [ticket-manager](skills/ticket-manager/SKILL.md) skill to perform this operation.
 
-## Usage
-```
-/complete
-```
+## Context Reference
 
-## Process
-1. This command activates the `ticket-manager` skill
-2. Follow that skill's workflow to complete the operation
-3. Report results to the user
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

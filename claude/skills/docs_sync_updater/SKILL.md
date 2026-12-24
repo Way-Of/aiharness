@@ -3,7 +3,7 @@ name: docs_sync_updater
 description: >-
   Fetch latest documentation from all AI tool sources and update tool reference
   docs + skills/agent configs
-allowed-tools: Read, Write, Grep, WebSearch, Web_fetch
+allowed-tools: Read Write Grep Web_search Web_fetch
 ---
 
 # Documentation Sync Updater
@@ -70,3 +70,9 @@ Agent: Reads docs/tools/ai-coding-tools/README.md →
        Updates opencode.md with latest tool list →
        Reports: "Updated OpenCode reference (2 new tools, 1 deprecated)"
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

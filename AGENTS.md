@@ -125,23 +125,24 @@ All agents are shared across all six tools:
 
 | Agent | OpenCode | Claude | Pi | Wo Coder | Antigravity | Codex | Purpose |
 |-------|:--------:|:------:|:------:|:--:|:--------:|:-----------:|:----:|--------|
-| `codebase_analyzer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Analyze implementation details, trace data flow |
-| `codebase_investigator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Investigate codebase structure and dependencies |
+| `scout` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Find files, understand code, quick analysis — use this for most code investigation tasks |
 | `codebase_locator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Find files/directories by feature or task |
 | `codebase_pattern_finder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Discover similar implementations and patterns |
+| `planner` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Design implementation plans before coding — use when starting a new feature, refactoring, or complex change |
+| `codebase_analyzer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Deep analysis of complex systems — trace data flow through 5+ files, understand intricate interactions |
 | `thoughts_analyzer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Extract insights from research documents |
 | `thoughts_locator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Discover documents in thoughts/ directory |
 | `web_search_researcher` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Research information from web sources |
 | `coder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Implementation and code generation |
-| `planner` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Architecture and implementation planning |
 | `reviewer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Code review and quality checks |
-| `scout` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Fast codebase reconnaissance |
+| `debugger` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Debug issues during testing — examines logs, state, git history to find root causes (read-only) |
+| `github` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | GitHub operations — creates PRs, branches, issues, reviews. ALWAYS asks before destructive actions |
 | `netlify_troubleshooter` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Netlify CI/CD diagnostics and build pipeline |
 
 ## Workflow
 
 ```
-Ticket → /create_plan → /implement_plan → /validate_plan → [/validate_telemetry] → /commit
+Ticket → /create_plan → /validate_plan → /implement_plan → /validate_implementation → [/validate_telemetry] → /commit
 ```
 
 1. Create ticket in `thoughts/shared/tickets/` (use ticket-template.md)
@@ -159,9 +160,38 @@ Ticket → /create_plan → /implement_plan → /validate_plan → [/validate_te
 | Claude Code | `.mcp.json` | `"disabled": true` |
 | Pi | N/A | N/A |
 | Wo Coder | `wocode.json` | `"enabled": false` |
+| Antigravity | `antigravity.json` | `"enabled": false` |
 | Codex | N/A | N/A |
 
-Available MCP servers: `kubernetes` (disabled by default), `aspire-dashboard` (disabled by default; see [microsoft/aspire#14733](https://github.com/microsoft/aspire/issues/14733) for the standalone-Docker MCP caveat)
+### Available MCP Servers
+
+| Server | Endpoint | Tools | Auth | Status |
+|--------|----------|-------|------|--------|
+| `kubernetes` | local (npx) | Cluster management | None | Disabled by default |
+| `aspire-dashboard` | `http://localhost:18891` | .NET Aspire | None | Disabled by default |
+| `wayofteams` | `https://teamsapp.zerwiz.org/mcp` | 41 tools (tickets, standups, knowledge, rules, memory) | Bearer JWT | **Requires paid subscription** |
+| `anchor` | `http://localhost:42777/mcp` | 11 tools (memory, context, PR review) | API key | Use via WayOfTeams (direct is STDIO-only) |
+
+### WayOfTeams MCP Integration
+
+WayOfTeams provides 41 MCP tools for team-aware AI agents:
+- **Tickets**: `tickets_list`, `tickets_get`, `tickets_create`, `tickets_update`
+- **Standups**: `standup_get`, `standup_create`
+- **Knowledge**: `knowledge_list/search/get/create`, `rules_list/get/create/update`
+- **Memory**: `memory_store/search/get/list/delete`, `memory_update`, `anchors_*`, `context_inject`, `pr_review_context`
+- **Team**: `team_skills`, `team_notifications`, `thoughts_read/search`
+
+**Auth**: Bearer JWT from GitHub login. Set `WAYOFTEAMS_MCP_TOKEN` env var.
+**Config**: See `skills/wayofteams-mcp/SKILL.md` for per-tool config examples.
+
+### Anchor Memory Integration
+
+Anchor provides persistent semantic memory via WayOfTeams MCP:
+- Store decisions, patterns, invariants across sessions
+- Context injection for new sessions
+- PR review context with decision rationale
+
+**Config**: See `skills/anchor-memory/SKILL.md` for details.
 
 ## Tool-Specific Notes
 
@@ -243,17 +273,19 @@ Available MCP servers: `kubernetes` (disabled by default), `aspire-dashboard` (d
 - validate-plan
 
 ### Agents (available from the AI Engineering Harness)
-- codebase_analyzer
+- scout
 - codebase_locator
 - codebase_pattern_finder
-- coder
-- netlify_troubleshooter
 - planner
-- reviewer
-- scout
+- codebase_analyzer
 - thoughts_analyzer
 - thoughts_locator
 - web_search_researcher
+- coder
+- reviewer
+- debugger
+- github
+- netlify_troubleshooter
 
 ## GitHub Skills Agent Directory
 

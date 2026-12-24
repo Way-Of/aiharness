@@ -14,7 +14,7 @@ Manages branch synchronization with base branch, conflict resolution, and branch
 
 ```bash
 # Rebase feature branch onto latest main
-git checkout womono/WOMONO-084-github-skills
+git checkout project/PROJ-084-feature-name
 git fetch origin
 git rebase origin/main
 
@@ -23,14 +23,14 @@ git rebase origin/main
 # git rebase --continue
 
 # Force push (only if branch not shared)
-git push -f origin womono/WOMONO-084-github-skills
+git push -f origin project/PROJ-084-feature-name
 ```
 
 ### 2. Merge (For Shared Branches)
 
 ```bash
 # Merge main into feature branch
-git checkout womono/WOMONO-084-github-skills
+git checkout project/PROJ-084-feature-name
 git fetch origin
 git merge origin/main
 
@@ -38,7 +38,7 @@ git merge origin/main
 # git add .
 # git commit -m "merge: sync with main"
 
-git push origin womono/WOMONO-084-github-skills
+git push origin project/PROJ-084-feature-name
 ```
 
 ## Conflict Resolution
@@ -64,7 +64,7 @@ git commit -m "merge: resolve conflicts with main"
 
 ```bash
 # Ensure branch is up to date
-github_sync sync_branch --branch_name womono/WOMONO-084-github-skills
+github_sync sync_branch --branch_name project/PROJ-084-feature-name
 
 # Run tests
 npm test
@@ -78,7 +78,7 @@ git add .
 git commit -m "fix: address review comments"
 
 # Sync with latest main before pushing
-github_sync sync_branch --branch_name womono/WOMONO-084-github-skills
+github_sync sync_branch --branch_name project/PROJ-084-feature-name
 
 # Push
 git push
@@ -123,3 +123,32 @@ Parameters:
 - Used when review requests changes
 - Cleans up branches after merge
 - Respects branch protection rules (no force push to protected)
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

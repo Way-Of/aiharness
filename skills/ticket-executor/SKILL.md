@@ -11,7 +11,7 @@ Executes approved plans in phases, with validation and telemetry tracking after 
 ## Workflow
 
 ```
-Ticket → /create_plan → /implement_plan → /validate_plan → /validate_telemetry → /commit
+Ticket → /create_plan → /validate_plan → /implement_plan → /validate_implementation → /validate_telemetry → /commit
 ```
 
 ## Commands
@@ -34,9 +34,9 @@ A ticket audit script is bundled at `assets/audit-tickets.js`. Run it after exec
 deno run -A assets/audit-tickets.js
 ```
 
-## CTO Dashboard UI Integration
+## WayOfTeams UI Integration
 
-The CTO Dashboard status dropdown affects execution workflow:
+The WayOfTeams status dropdown affects execution workflow:
 
 - **Status Sync**: When `/implement_plan` runs, it reads the current ticket status from the dashboard/UI
 - **Auto-transition**: Moving a ticket to "In Progress" in the UI signals the executor to begin work
@@ -50,7 +50,7 @@ Agents should respect the UI status as the current state. Use `update_ticket` to
 
 ## Notification Integration
 
-When completing ticket phases or implementing plans, mark related CTO Dashboard notifications as Read via the notification API:
+When completing ticket phases or implementing plans, mark related WayOfTeams notifications as Read via the notification API:
 
 ```bash
 # Mark review notification as read after phase completion
@@ -68,4 +68,84 @@ The notification IDs follow the format:
 - `review-<TICKET_ID>` — for tickets in review queue
 - `update-<TICKET_ID>` — for ticket status updates
 
-This ensures the CTO Dashboard bell badge reflects only genuinely unread notifications.
+This ensures the WayOfTeams bell badge reflects only genuinely unread notifications.
+
+## WayOfTeams MCP Integration (Optional)
+
+If WayOfTeams MCP is available, use it for status updates:
+
+### MCP Status Updates
+When MCP is available, update ticket status via WayOfTeams:
+- `tickets_update` with `status: "In Progress"` when starting
+- `tickets_update` with `status: "Done"` when complete
+- `team_notifications` for notification management
+
+### MCP + File Hybrid
+1. Try MCP first: `tickets_update` via WayOfTeams
+2. Also update local ticket file as backup
+3. If MCP fails, fall back to file-only
+
+**Always keep file-based operations as fallback.**
+
+## Done Lifecycle
+
+When all phases are complete, move the ticket to `done/`:
+
+### Moving to Done
+```bash
+# Find and move ticket
+TICKET_FILE=$(find thoughts/ -name "<TICKET-ID>*.md" -type f)
+mv "$TICKET_FILE" thoughts/<project>/shared/tickets/done/
+```
+
+### Plan Done Lifecycle
+When implementing a plan, move it to `done/` after completion:
+```bash
+mv thoughts/<project>/shared/plans/<plan-name>.md \
+   thoughts/<project>/shared/plans/done/
+```
+
+## Code Traceability
+
+When executing plan phases, ensure all code changes have ticket references:
+
+### Before Committing
+1. Check all modified files for `[PREFIX-NNN]` references
+2. If missing, add them before the changed lines
+3. Verify with: `grep -r "<TICKET-ID>" --include="*.ts" --include="*.py"`
+
+### Reference Format
+```typescript
+// [AIH-192] Phase 1: Add MCP skill
+const skill = new WayOfTeamsMCP();
+```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
+
+
+## Critical: Update Tickets and Plans When Done
+
+When implementation is complete, ALWAYS update the ticket and plan:
+
+### Ticket Updates
+- Set `status: "Done"` in frontmatter
+- Set `completed: "YYYY-MM-DD"` in frontmatter
+- ADD work log entry (never delete old entries)
+- ADD any new findings or decisions
+- Move ticket to `done/` subdirectory if applicable
+
+### Plan Updates
+- Check off completed phases in the plan file
+- ADD any deviations from the original plan
+- ADD notes about what was actually implemented vs planned
+- Move plan to `done/` subdirectory if fully implemented
+
+### Why This Matters
+- Future developers need to know what was done and why
+- Audit trails require complete history
+- Debugging needs context from implementation
+- Ticket status must reflect reality

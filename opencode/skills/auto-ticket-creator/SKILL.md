@@ -1,7 +1,7 @@
 ---
 name: auto-ticket-creator
 description: Monitor codebase, dependencies, and external sources to auto-create tickets for agent updates, skill updates, dep updates, security advisories
-allowed-tools: read, write, grep, glob, web, search
+allowed-tools: read,write,grep,glob,web,search
 ---
 
 # Auto-Ticket Creation skill
@@ -27,4 +27,10 @@ Autonomously monitors the codebase, dependencies, and external sources for updat
 
 Detected changes are classified as: `agent-update`, `skill-update`, `dep-update`, `security`, `breaking-change`
 
-Tickets are created with proper namespace (WOW, OPT, PROJ, TEAM) and auto-assigned based on change type.
+Tickets are created with proper namespace and auto-assigned based on change type.
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill

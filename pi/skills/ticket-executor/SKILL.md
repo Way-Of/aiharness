@@ -20,7 +20,7 @@ Executes approved plans in phases, with validation and telemetry tracking after 
 ## Workflow
 
 ```
-Ticket → /create_plan → /implement_plan → /validate_plan → /validate_telemetry → /commit
+Ticket → /create_plan → /validate_plan → /implement_plan → /validate_implementation → /validate_telemetry → /commit
 ```
 
 ## Phase Execution
@@ -102,3 +102,9 @@ curl -X POST http://localhost:6969/api/notifications \
   -H "Content-Type: application/json" \
   -d '{"action": "mark-read", "notificationId": "review-<TICKET_ID>"}'
 ```
+
+## Context Reference
+
+- **Templates**: `thoughts/global/templates/` — ticket, fix note, knowledge, and other templates
+- **Rules**: `thoughts/global/rules/` — coding standards, naming, security, testing, deployment rules
+- **Knowledge**: `thoughts/global/knowledge/` — stored knowledge base, searchable via `knowledge` skill
